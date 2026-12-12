@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090e16">
+<meta name="description" content="一只只吃信息的电光蓝兔，一间记得你每一步的书房。由 Quine 讲述的《同像之室》全 CG 短片，片长 2 分 24 秒。">
+<meta property="og:title" content="同像之室 · HOMOICON | CG 短片">
+<meta property="og:image" content="https://rui-debug769.github.io/HOMOICON/art/01.png">
+<meta property="og:type" content="video.other">
+<meta property="og:video" content="https://rui-debug769.github.io/HOMOICON/film/homoicon.mp4">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23e1c18d' d='M12 2 22 12 12 22 2 12z'/%3E%3C/svg%3E">
+<title>同像之室 · HOMOICON | CG 短片</title>
+<style>
+:root{color-scheme:dark;--ink:#ece8dc;--gold:#f6d7a0;--muted:#acb5c4;--line:#c4d6f02e}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.6 system-ui,"Microsoft Yahei",sans-serif;color:var(--ink);background:radial-gradient(75% 56% at 80% 2%,#142542,transparent),#080d15;min-height:100vh}
+a{text-decoration:none;color:inherit}
+a:hover,a:focus-visible,button:hover,button:focus-visible{color:#fff;border-color:var(--gold)}
+:focus-visible{outline:2px solid #fff;outline-offset:4px}
+main{width:min(94%,1260px,max(932px,148vh));margin:auto;padding:clamp(14px,3vh,42px) 0 26px}
+header,footer,.name{display:flex;align-items:center;justify-content:space-between;gap:16px}
+header{margin-bottom:18px}
+h1{font:normal clamp(23px,3vw,34px)/1.2 "Songti SC",STZhongsong,"Noto Serif SC",serif;margin:0;letter-spacing:.12em;color:#f9e4c0}
+.name span{font:14px Georgia,serif;letter-spacing:.33em;color:var(--gold)}
+.play{font-size:14px;padding:9px 20px;background:var(--gold);border:1px solid var(--gold);border-radius:3px;color:#19202c;font-weight:650;letter-spacing:.08em;white-space:nowrap}
+.play:hover,.play:focus-visible{background:#ffedcd;color:#121212}
+figure{margin:0;box-shadow:0 16px 78px #03060a99;position:relative;background:#000}
+video{display:block;width:100%;aspect-ratio:16/9;object-fit:contain}
+button{cursor:pointer;color:inherit;font:inherit;border:0;background:transparent}
+#start{position:absolute;top:55%;left:7%;border:1px solid #f4ddafaa;display:flex;align-items:center;gap:12px;padding:12px 22px;font-size:16px;border-radius:50px;color:#fff5e4;background:#06101cba;backdrop-filter:blur(10px)}
+#start[hidden],nav[hidden]{display:none}
+#start:hover{background:#293a53d1}
+#start svg{width:14px;height:16px;fill:var(--gold)}
+#start span,nav span{color:var(--gold);font:13px ui-monospace,Consolas,monospace}
+nav{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin:20px 0 6px}
+nav button{text-align:left;padding:14px 0;border-top:1px solid var(--line);font-size:15px;letter-spacing:.04em;display:flex;gap:12px;align-items:center}
+nav button[aria-current=true]{border-color:var(--gold);color:var(--gold)}
+footer{color:var(--muted);font-size:13px;padding:12px 0 0;flex-wrap:wrap}
+footer div{display:flex;column-gap:18px;row-gap:6px;flex-wrap:wrap}
+@media(max-width:900px){nav button{flex-direction:column;align-items:start;gap:4px}main{width:94%}}
+@media(max-width:600px){main{width:100%;padding-top:20px}header,nav,footer{margin-left:5%;margin-right:5%}.name{flex-direction:column;gap:5px;align-items:start}.name span{font-size:10px}.play{padding:8px 13px}footer{gap:6px;font-size:12px}nav{gap:6px;margin-top:16px}nav button{letter-spacing:0;font-size:clamp(11px,3.4vw,14px);padding:8px 0}nav span{font-size:11px}#start{font-size:13px;top:54%;padding:7px 14px;gap:6px}#start span{font-size:11px}#start svg{width:10px;height:11px}}
+</style>
+</head>
+<body>
+<main>
+<header><div class="name"><h1>同像之室</h1><span>HOMOICON</span></div><a href="../play/" class="play">进入游戏　↗</a></header>
+<figure>
+<video controls playsinline preload="metadata" poster="../art/01.png" src="homoicon.mp4" aria-label="同像之室全 CG 短片，普通话配音，中文字幕"><a href="homoicon.mp4">打开 MP4 短片</a></video>
+<button id="start" type="button" hidden><svg viewBox="0 0 14 16" aria-hidden="true"><path d="M1 0 14 8 1 16Z"/></svg>播放短片<span>02:24</span></button>
+</figure>
+<nav aria-label="跳转到片段" hidden>
+<button data-sec="0"><span>00:00</span>雨夜书房</button>
+<button data-sec="24"><span>00:24</span>三面影子</button>
+<button data-sec="42"><span>00:42</span>吞下记录</button>
+<button data-sec="72"><span>01:12</span>钥匙与表</button>
+<button data-sec="96"><span>01:36</span>另一个我</button>
+</nav>
+<footer><div>全 CG 短片　·　1080p　·　中文配音及字幕</div><div><a href="./homoicon.mp4">直接看 MP4</a><a href="https://github.com/user-attachments/assets/8f4536b3-c94e-44de-9f76-6e958547c744">低码率版</a><a href="https://github.com/RUI-debug769/HOMOICON/tree/main/making">制作记录</a><a href="https://github.com/RUI-debug769/HOMOICON">GitHub ↗</a></div></footer>
+</main>
+<script>
+const v=document.querySelector('video'),start=document.querySelector('#start'),nav=document.querySelector('nav'),chapters=Array.from(nav.querySelectorAll('button'));
+function active(){const index=chapters.filter(b=>Number(b.dataset.sec)<=v.currentTime+.02).length-1;chapters.forEach((b,i)=>b.setAttribute('aria-current',String(i===index)))}
+function play(){start.hidden=true;v.play().catch(()=>{start.hidden=false})}
+start.hidden=false;nav.hidden=false;start.onclick=play;
+chapters.forEach(b=>{b.onclick=()=>{v.currentTime=Number(b.dataset.sec);play()}});
+v.addEventListener('play',()=>{start.hidden=true});
+v.addEventListener('ended',()=>{start.hidden=false});
+v.addEventListener('timeupdate',active);
+active();
+</script>
+</body>
+</html>

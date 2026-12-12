@@ -1,0 +1,131 @@
+{
+  "standard": {
+    "modelID": "cube:13x13x13:span0.45:v1",
+    "points": 2197,
+    "samplesInPad": 50,
+    "slotsA": [
+      0,
+      3,
+      5,
+      6
+    ],
+    "slotsB": [
+      1,
+      2,
+      4,
+      7
+    ],
+    "projectionA": "1111/1111/1111",
+    "projectionB": "1111/1111/1111",
+    "contactA": true,
+    "contactB": false,
+    "locked": [
+      [
+        0,
+        3,
+        5,
+        6
+      ]
+    ],
+    "released": [
+      [
+        0,
+        3,
+        5,
+        6
+      ],
+      [
+        1,
+        2,
+        4,
+        7
+      ]
+    ]
+  },
+  "key": {
+    "modelID": "sha256:72a4899f9f4e72911c5feea356c1e8427b48d481f4b4642bfd89b9004195129b",
+    "points": 2400,
+    "samplesInPad": 338,
+    "slotsA": [
+      0,
+      3,
+      5,
+      6
+    ],
+    "slotsB": [
+      1,
+      2,
+      4,
+      7
+    ],
+    "projectionA": "1111/1111/1111",
+    "projectionB": "1111/1111/1111",
+    "contactA": true,
+    "contactB": false,
+    "locked": [
+      [
+        0,
+        3,
+        5,
+        6
+      ]
+    ],
+    "released": [
+      [
+        0,
+        3,
+        5,
+        6
+      ],
+      [
+        1,
+        2,
+        4,
+        7
+      ]
+    ]
+  },
+  "watch": {
+    "modelID": "sha256:b057cbf2bdb92feebe60ccfc014a82ab30b80b4c8100fe3970a18e5fb7d977a2",
+    "points": 2400,
+    "samplesInPad": 0,
+    "slotsA": [
+      0,
+      3,
+      5,
+      6
+    ],
+    "slotsB": [
+      1,
+      2,
+      4,
+      7
+    ],
+    "projectionA": "1111/1111/1111",
+    "projectionB": "1111/1111/1111",
+    "contactA": false,
+    "contactB": false,
+    "locked": [
+      [
+        0,
+        3,
+        5,
+        6
+      ]
+    ],
+    "released": [
+      [
+        0,
+        3,
+        5,
+        6
+      ],
+      [
+        1,
+        2,
+        4,
+        7
+      ]
+    ]
+  }
+}

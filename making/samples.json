@@ -1,0 +1,16 @@
+[
+  {
+    "label": "a small vintage brass key",
+    "zh": "黄铜钥匙",
+    "url": "./assets/generated/key.ply",
+    "original": "sha256:72a4899f9f4e72911c5feea356c1e8427b48d481f4b4642bfd89b9004195129b",
+    "compact": "sha256:485ecae8ac0e43835152103765c92d7602e92d4a2f1a80816f0f924a186e4261"
+  },
+  {
+    "label": "an antique brass pocket watch",
+    "zh": "怀表",
+    "url": "./assets/generated/watch.ply",
+    "original": "sha256:b057cbf2bdb92feebe60ccfc014a82ab30b80b4c8100fe3970a18e5fb7d977a2",
+    "compact": "sha256:6ab883e204bad97dcddbf3ced400083511355761022472ded68a8890d3ae4a65"
+  }
+]
