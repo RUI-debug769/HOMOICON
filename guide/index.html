@@ -1,0 +1,4358 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="《同像之室》三局互动图文攻略。按红圈与箭头操作，查看双结局、实验支线与排错。">
+<title>同像之室 · 逐步图文攻略</title>
+<style>
+:root{color-scheme:dark;--bg:#0e161b;--surface:#142127;--fg:#fff9eb;--slate:#afc2cb;--line:#33454f;--brass:#ebc590;--mint:#80d9c8;--coral:#ff9196}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 "Microsoft YaHei","PingFang SC",sans-serif}
+a,button{cursor:pointer;touch-action:manipulation;color:inherit;text-decoration:none;font:inherit}
+button{background:transparent;border:1px solid var(--line);border-radius:6px;padding:8px 15px}
+button:hover,a:hover{color:#fff;border-color:var(--brass)}button:focus-visible,a:focus-visible{outline:2px solid var(--mint);outline-offset:3px}
+header,nav,main,.tools,.top,.extra{display:flex;align-items:center;gap:16px}
+header{height:72px;justify-content:space-between;border-bottom:1px solid var(--line)}
+.wrap{max-width:1730px;width:95%;margin:auto}
+.logo{font:20px Georgia;letter-spacing:4px;color:var(--brass)}
+.top b{font-weight:500;white-space:nowrap}.top em{color:var(--mint);font-style:normal}
+#play{color:var(--brass)}#meter{height:3px;background:var(--brass);transition:width .24s ease}
+main{align-items:flex-start;justify-content:center;gap:clamp(20px,2.5vw,48px);padding:clamp(18px,2.6vh,36px) 0 22px}
+section{flex:1;min-width:0;max-width:calc((100svh - 233px)*1.6)}
+figure{margin:0;display:block}
+.screen{position:relative;display:block;width:100%;padding:0;overflow:hidden;background:#000;cursor:zoom-in;border-radius:3px}
+img{width:100%;display:block}.screen{aspect-ratio:1.6}svg{display:block;width:100%}.screen svg,.zoom svg{position:absolute;inset:0;height:100%}
+.extra{justify-content:space-between;font-size:14px;color:var(--slate);margin-top:13px}
+.red{color:var(--coral)}.gold{color:var(--brass)}.green{color:var(--mint)}
+aside{width:clamp(300px,24vw,403px)}h1{font-size:clamp(23px,1.8vw,33px);line-height:1.35;margin:5px 0 10px}h2{font-size:23px;margin:0}
+.eyebrow{font:600 14px/1.6 "Microsoft YaHei",sans-serif;color:var(--mint)}
+#target{font-size:16px;line-height:1.6;font-weight:600}
+#crop{width:min(100%,362px);border:1px solid var(--line);border-radius:4px;overflow:hidden;margin:12px 0 15px;background:#050709}
+#crop div{aspect-ratio:3.08;overflow:hidden;position:relative}
+#crop img{position:absolute;max-width:none}#crop svg{position:absolute;inset:0}
+p{margin:6px 0;line-height:1.65;text-wrap:pretty}
+#action{font-size:clamp(17px,1.35vw,21px);font-weight:600}
+.row{border-top:1px solid var(--line);margin-top:17px;padding-top:14px}
+.row b{font-size:14px}.row p{font-size:clamp(15px,1.09vw,18px)}
+#note{color:var(--slate)}
+nav{justify-content:space-between;position:sticky;bottom:0;z-index:10;background:var(--bg);border-top:1px solid var(--line);min-height:78px;padding:10px 0}
+#next{background:var(--brass);color:#181711;border:1px solid var(--brass);font-weight:700;padding-inline:23px}
+#jump{background:none;border:0;color:var(--mint);padding:0}
+#jump:empty{display:none}
+#num{font:20px Georgia;color:var(--brass)}.muted{color:var(--slate);font-size:14px}button:disabled{opacity:.38;cursor:auto}
+dialog{color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:9px;max-height:88vh;overflow:auto;max-width:calc(100vw - 24px);width:765px;padding:0 24px 24px}
+dialog::backdrop{background:#000c}.dlg{display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;padding:12px 0;background:var(--bg);z-index:3}
+details{border-top:1px solid var(--line);padding:6px 0}
+summary{padding:10px 0;cursor:pointer;font-weight:600;color:var(--brass)}
+details a{display:block;padding:7px 16px}details a:hover,details a.active{background:#1d3039;color:var(--mint)}
+#big{padding:0;width:max-content;max-width:99vw;max-height:100vh;overflow:auto}
+#big .dlg{padding:8px 15px;background:#10191e;position:sticky;left:0}
+.zoom{position:relative;width:min(1600px,98vw);max-height:none}
+#big.zoomed .zoom{width:1600px}#big.zoomed .dlg{width:min(98vw,1600px)}
+.zoom{cursor:zoom-in}.zoomed .zoom{cursor:zoom-out}
+@media(max-width:1100px),(max-height:720px){section{max-width:none}.wrap{width:96%}header{height:58px}.top,.tools{gap:10px}.top em{display:none}aside{width:292px}.row{margin-top:11px;padding-top:9px}nav{min-height:61px}#crop{max-width:275px}.extra{font-size:12px}main{padding:16px 0 19px}.muted{font-size:13px}}
+@media(max-width:850px){.wrap{width:94%}main{display:block}.logo{font-size:14px;letter-spacing:2px}.top b,#hotkeys,.hide-sm,.extra>span:last-child{display:none}header{font-size:14px;height:58px}.tools{gap:10px}button{padding:7px 10px}.extra{margin-top:7px}aside{width:100%;margin-top:14px}#crop{float:right;width:41%;margin:3px 0 8px 10px}#target{font-size:15px}#action{font-size:17px;margin-top:6px}.row{clear:both}.extra{gap:8px}#next{padding-inline:14px}nav{display:grid;grid-template-columns:1fr auto;font-size:14px;gap:5px;padding:7px 0 max(9px,env(safe-area-inset-bottom))}#jump{grid-row:1;grid-column:1/-1;text-align:left;font-size:14px}#num{font-size:18px}.muted{font-size:12px}.dlg{font-size:14px}#toc{padding:0 15px 20px}.zoom{width:98vw}h2{font-size:19px}}
+</style></head>
+<body><div class="wrap">
+<header><div class="top"><span class="logo">HOMOICON</span><b>同像之室</b><em>逐步图文攻略</em></div>
+<div class="tools"><button id="menu">全本目录</button><a href="https://rui-debug769.github.io/HOMOICON/play/" id="play" target="_blank" rel="noopener noreferrer">打开游戏 ↗</a></div></header><div id="meter"></div>
+<main><section><figure><button class="screen" aria-label="放大标注截图" id="openZoom"><img alt="" id="picture" width="1600" style="height:auto"><div id="mark"></div></button>
+<figcaption class="extra"><span><span class="red">红圈和箭头</span> 在游戏里点击　 <span class="gold">金框</span> 核对状态</span><span>点击截图放大</span></figcaption></figure></section>
+<aside aria-live="polite"><div class="eyebrow" id="chapter"></div><h1 id="title"></h1><div id="target" class="red"></div>
+<div id="crop"></div><p id="action"></p>
+<div class="row"><b class="green">核对画面</b><p id="goal"></p></div>
+<div class="row"><b class="gold">提示与原理</b><p id="note"></p></div></aside>
+</main>
+<nav><div class="tools"><span id="num"></span><span class="muted" id="hotkeys">方向键翻页</span></div><button id="jump"></button><div class="tools"><button id="prev">← 上一步</button><button id="next">下一步 →</button></div></nav>
+</div>
+<dialog id="toc"><div class="dlg"><h2>攻略目录</h2><button id="hideMenu">关闭 ×</button></div>
+<p class="muted">先走完主线三局。附录里有可选实验、操作分支和排错图解。点击章节名称展开步骤。</p><div id="chapters"></div></dialog>
+<dialog id="big"><div class="dlg"><span id="ztitle"></span><div class="tools"><button id="scale">看原图</button><button id="hideZoom">关闭 ×</button></div></div><div class="zoom" id="canvas"></div></dialog>
+<script>
+const steps=[
+  {
+    "key": "a01",
+    "title": "选中棋盘上的小灯",
+    "action": "点棋盘偏右的「台灯 · F5」。",
+    "goal": "看底部出现「点一格空位」和「移到另一侧」。",
+    "note": "右边桌上的大灯是参照物。你操作的是白方块后面的小灯。",
+    "target": "台灯 · F5",
+    "ch": 0,
+    "n": 1,
+    "count": 12,
+    "no": 1,
+    "chapter": "第一局",
+    "part": "同构",
+    "mode": "点击",
+    "geom": [
+      [
+        713.59,
+        392.3,
+        43.66,
+        21
+      ],
+      [
+        816.12,
+        289.77
+      ],
+      [
+        [
+          735.35,
+          370.54
+        ],
+        [
+          741.71,
+          347.21
+        ],
+        [
+          748.07,
+          357.82
+        ],
+        [
+          758.68,
+          364.18
+        ]
+      ],
+      [
+        [
+          745.25,
+          360.64
+        ],
+        [
+          801.27,
+          304.62
+        ]
+      ]
+    ],
+    "clip": [
+      610.59375,
+      358.8553165584416,
+      206,
+      66.88311688311688
+    ],
+    "jump": [
+      "找不到实景",
+      "w00"
+    ],
+    "image": "screens/a01.jpg"
+  },
+  {
+    "key": "a02",
+    "title": "把小灯移到 B5",
+    "action": "在底部按钮行最左边，点「移到另一侧」。",
+    "goal": "等底部提示「两盏灯同时移至 B5」。也可直接点棋盘第 B 列第 5 行。",
+    "note": "棋盘和书房里的灯同步变化。把灯放到左侧，还能让第二局的镜面光路保持畅通。",
+    "target": "移到另一侧",
+    "ch": 0,
+    "n": 2,
+    "count": 12,
+    "no": 2,
+    "chapter": "第一局",
+    "part": "同构",
+    "mode": "点击",
+    "geom": [
+      [
+        458,
+        760.16,
+        58.07,
+        25.27
+      ],
+      [
+        331.25,
+        689.74
+      ],
+      [
+        [
+          418.69,
+          738.32
+        ],
+        [
+          394.51,
+          738.61
+        ],
+        [
+          402.96,
+          729.58
+        ],
+        [
+          406.17,
+          717.63
+        ]
+      ],
+      [
+        [
+          406.46,
+          731.52
+        ],
+        [
+          349.6,
+          699.94
+        ]
+      ]
+    ],
+    "clip": [
+      355,
+      726.7146915584416,
+      206,
+      66.88311688311688
+    ],
+    "jump": null,
+    "image": "screens/a02.jpg"
+  },
+  {
+    "key": "a03",
+    "title": "启动怀表",
+    "action": "点棋盘右边怀表上的「上发条」。随后先等约 8 秒。",
+    "goal": "等左上方的「角门连接」消失，底部改为倒计时追踪「白方块」。",
+    "note": "蓝兔先吃掉一条连接。角门失效后，你还有约 32 秒进入 X，下一页先看好位置。",
+    "target": "上发条",
+    "ch": 0,
+    "n": 3,
+    "count": 12,
+    "no": 3,
+    "chapter": "第一局",
+    "part": "同构",
+    "mode": "点击",
+    "geom": [
+      [
+        817.81,
+        447.3,
+        36.68,
+        21
+      ],
+      [
+        920.34,
+        344.77
+      ],
+      [
+        [
+          838.87,
+          426.24
+        ],
+        [
+          845.23,
+          402.91
+        ],
+        [
+          851.59,
+          413.52
+        ],
+        [
+          862.2,
+          419.88
+        ]
+      ],
+      [
+        [
+          848.76,
+          416.34
+        ],
+        [
+          905.49,
+          359.62
+        ]
+      ]
+    ],
+    "clip": [
+      714.8125,
+      413.8553165584416,
+      206,
+      66.88311688311688
+    ],
+    "jump": [
+      "可选实验 · 纸夹",
+      "p01"
+    ],
+    "gold": [
+      452,
+      353,
+      76,
+      34
+    ],
+    "image": "screens/a03.jpg"
+  },
+  {
+    "key": "a04",
+    "title": "冻结时间，进入 X",
+    "action": "看到「墙角通道失效」后，马上点棋盘中央「X · 冻结」。",
+    "goal": "出现透明立方架和四块白色构件。下方写着「时间冻结」。",
+    "note": "进入 X 后可以慢慢看图。你要保留三面投影，同时让底部铜针失去接触。",
+    "target": "X · 冻结",
+    "ch": 0,
+    "n": 4,
+    "count": 12,
+    "no": 4,
+    "chapter": "第一局",
+    "part": "同构",
+    "mode": "点击",
+    "geom": [
+      [
+        616.49,
+        405.3,
+        40.47,
+        21
+      ],
+      [
+        513.96,
+        302.77
+      ],
+      [
+        [
+          595.02,
+          383.83
+        ],
+        [
+          571.69,
+          377.46
+        ],
+        [
+          582.3,
+          371.1
+        ],
+        [
+          588.66,
+          360.49
+        ]
+      ],
+      [
+        [
+          585.12,
+          373.93
+        ],
+        [
+          528.81,
+          317.62
+        ]
+      ]
+    ],
+    "clip": [
+      513.4921875,
+      371.8553165584416,
+      206,
+      66.88311688311688
+    ],
+    "jump": [
+      "可选实验 · 纸夹",
+      "p01"
+    ],
+    "gold": [
+      101,
+      748,
+      197,
+      28
+    ],
+    "image": "screens/a04.jpg"
+  },
+  {
+    "key": "a05",
+    "title": "选一束光看深度",
+    "action": "点左侧透明屏左上格的空白处。点击图中红圈中心，避开白色方块。",
+    "goal": "这束光的路径会亮起，顶部出现「所选亮束交会 2 格」。",
+    "note": "立方架有 2 × 2 × 2 个槽位。沿同一束光，前后两格投到屏上都会落在同一点。",
+    "target": "侧屏左上格",
+    "ch": 0,
+    "n": 5,
+    "count": 12,
+    "no": 5,
+    "chapter": "第一局",
+    "part": "同构",
+    "mode": "点击",
+    "geom": [
+      [
+        449,
+        319,
+        39.45,
+        45.42
+      ],
+      [
+        330.21,
+        235.85
+      ],
+      [
+        [
+          412.02,
+          293.11
+        ],
+        [
+          387.93,
+          290.9
+        ],
+        [
+          397.27,
+          282.79
+        ],
+        [
+          401.7,
+          271.24
+        ]
+      ],
+      [
+        [
+          400.55,
+          285.08
+        ],
+        [
+          347.42,
+          247.89
+        ]
+      ]
+    ],
+    "clip": [
+      295,
+      269,
+      308,
+      100
+    ],
+    "jump": null,
+    "image": "screens/a05.jpg"
+  },
+  {
+    "key": "a06",
+    "title": "装上测距探针",
+    "action": "点立方架左下角底座上的「装探针」。",
+    "goal": "按钮变为「拔探针」。按图选中侧屏 11 时，读数约为 111 mm。",
+    "note": "测距探针用来读取深度。底部铜针只判断 000 位置是否有方块。请让探针保持安装。",
+    "target": "装探针",
+    "ch": 0,
+    "n": 6,
+    "count": 12,
+    "no": 6,
+    "chapter": "第一局",
+    "part": "同构",
+    "mode": "点击",
+    "geom": [
+      [
+        307,
+        568,
+        50.77,
+        28.68
+      ],
+      [
+        216.42,
+        454.77
+      ],
+      [
+        [
+          283.59,
+          538.74
+        ],
+        [
+          261.1,
+          529.84
+        ],
+        [
+          272.35,
+          524.69
+        ],
+        [
+          279.84,
+          514.85
+        ]
+      ],
+      [
+        [
+          274.85,
+          527.81
+        ],
+        [
+          229.54,
+          471.17
+        ]
+      ]
+    ],
+    "clip": [
+      200.74,
+      533.5,
+      212.52,
+      69
+    ],
+    "jump": null,
+    "image": "screens/a06.jpg"
+  },
+  {
+    "key": "a07",
+    "title": "把内架旋转一格",
+    "action": "点底栏「转一格」一次。不要再点右侧的「转 90°」。",
+    "goal": "等到「各屏影子保持原样 · 铜针已断开」。此时先看铜针，深度数字可能还没刷新。",
+    "note": "转前占着 000、011、101、110 四格。两个旋转按钮作用相同，连按两次会重新接通。",
+    "target": "转一格",
+    "ch": 0,
+    "n": 7,
+    "count": 12,
+    "no": 7,
+    "chapter": "第一局",
+    "part": "同构",
+    "mode": "点击",
+    "geom": [
+      [
+        503.23,
+        760.16,
+        50.26,
+        25.27
+      ],
+      [
+        376.48,
+        689.74
+      ],
+      [
+        [
+          466.01,
+          739.48
+        ],
+        [
+          441.83,
+          739.77
+        ],
+        [
+          450.28,
+          730.74
+        ],
+        [
+          453.48,
+          718.79
+        ]
+      ],
+      [
+        [
+          453.77,
+          732.68
+        ],
+        [
+          394.84,
+          699.94
+        ]
+      ]
+    ],
+    "clip": [
+      400.234375,
+      726.7146915584416,
+      206,
+      66.88311688311688
+    ],
+    "jump": null,
+    "image": "screens/a07.jpg"
+  },
+  {
+    "key": "a08",
+    "title": "打开刻度面板",
+    "action": "确认「铜针已断开」，点底部「刻度」。",
+    "goal": "右侧出现「内架」，里面有「用断触反例接旁路」。",
+    "note": "转后占着 001、010、100、111，三个投影都不变。看装置上方，侧屏 11 变为 271 mm。",
+    "target": "刻度",
+    "ch": 0,
+    "n": 8,
+    "count": 12,
+    "no": 8,
+    "chapter": "第一局",
+    "part": "同构",
+    "mode": "点击",
+    "geom": [
+      [
+        594.23,
+        760.16,
+        50.26,
+        25.27
+      ],
+      [
+        453.95,
+        723.47
+      ],
+      [
+        [
+          545.78,
+          747.48
+        ],
+        [
+          522.42,
+          753.78
+        ],
+        [
+          528.36,
+          742.93
+        ],
+        [
+          528.5,
+          730.56
+        ]
+      ],
+      [
+        [
+          532.23,
+          743.94
+        ],
+        [
+          474.27,
+          728.78
+        ]
+      ]
+    ],
+    "clip": [
+      491.234375,
+      726.7146915584416,
+      206,
+      66.88311688311688
+    ],
+    "jump": null,
+    "image": "screens/a08.jpg"
+  },
+  {
+    "key": "a09",
+    "title": "接通共存旁路",
+    "action": "点「用断触反例接旁路」一次。",
+    "goal": "按钮变成「解开旁路」，面板下方提示两个实例可以并存。",
+    "note": "按钮灰色时先合上面板，检查探针是否装好、铜针是否断开。这一步会影响第二局的选择。",
+    "target": "用断触反例接旁路",
+    "ch": 0,
+    "n": 9,
+    "count": 12,
+    "no": 9,
+    "chapter": "第一局",
+    "part": "同构",
+    "mode": "点击",
+    "geom": [
+      [
+        1000.34,
+        368.06,
+        72.24,
+        24.36
+      ],
+      [
+        865.71,
+        421.91
+      ],
+      [
+        [
+          950.07,
+          388.17
+        ],
+        [
+          935.03,
+          407.11
+        ],
+        [
+          933.35,
+          394.86
+        ],
+        [
+          926.11,
+          384.83
+        ]
+      ],
+      [
+        [
+          937.07,
+          393.37
+        ],
+        [
+          885.21,
+          414.11
+        ]
+      ]
+    ],
+    "clip": [
+      897.34375,
+      334.6209415584416,
+      206,
+      66.88311688311688
+    ],
+    "jump": null,
+    "image": "screens/a09.jpg"
+  },
+  {
+    "key": "a10",
+    "title": "保留旁路，合上面板",
+    "action": "点右上角「合上 ×」。保留已经接好的旁路。",
+    "goal": "内架面板收起，画面仍停在立方架。",
+    "note": "如果当前按钮是「解开旁路」，说明已经成功。不要再点它。",
+    "target": "合上 ×",
+    "ch": 0,
+    "n": 10,
+    "count": 12,
+    "no": 10,
+    "chapter": "第一局",
+    "part": "同构",
+    "mode": "点击",
+    "geom": [
+      [
+        1205.08,
+        122,
+        37.82,
+        24.36
+      ],
+      [
+        1060.09,
+        123.45
+      ],
+      [
+        [
+          1163.26,
+          122.42
+        ],
+        [
+          1142.38,
+          134.63
+        ],
+        [
+          1145.26,
+          122.6
+        ],
+        [
+          1142.14,
+          110.63
+        ]
+      ],
+      [
+        [
+          1149.26,
+          122.56
+        ],
+        [
+          1081.08,
+          123.24
+        ]
+      ]
+    ],
+    "clip": [
+      1074,
+      88.55844155844156,
+      206,
+      66.88311688311688
+    ],
+    "jump": null,
+    "gold": [
+      929,
+      398,
+      310,
+      41
+    ],
+    "image": "screens/a10.jpg"
+  },
+  {
+    "key": "a11",
+    "title": "正式提交构造",
+    "action": "点底部最右边的金色「扣下锁扣」。",
+    "goal": "返回书房，左上角显示「三面影子如初。蓝线已断。」",
+    "note": "提交后，角门和铜针两条追踪路径都断开了。若出现「纸夹冲突」，看附录 A 的第 7 步。",
+    "target": "扣下锁扣",
+    "ch": 0,
+    "n": 11,
+    "count": 12,
+    "no": 11,
+    "chapter": "第一局",
+    "part": "同构",
+    "mode": "点击",
+    "geom": [
+      [
+        867.5,
+        760.16,
+        50.53,
+        25.27
+      ],
+      [
+        970.03,
+        657.63
+      ],
+      [
+        [
+          892.93,
+          734.73
+        ],
+        [
+          899.29,
+          711.39
+        ],
+        [
+          905.66,
+          722
+        ],
+        [
+          916.27,
+          728.36
+        ]
+      ],
+      [
+        [
+          902.83,
+          724.83
+        ],
+        [
+          955.18,
+          672.48
+        ]
+      ]
+    ],
+    "clip": [
+      764.5,
+      726.7146915584416,
+      206,
+      66.88311688311688
+    ],
+    "jump": [
+      "纸夹冲突怎么办",
+      "p03"
+    ],
+    "image": "screens/a11.jpg"
+  },
+  {
+    "key": "a12",
+    "title": "前往第二局",
+    "action": "看到「蓝线已断」后，点底部「下一局 →」。",
+    "goal": "左上角由「I 同构」变成「II 闭域」。",
+    "note": "这时可以先点「对照两影」复看两种构造。按主线通关直接前进即可。",
+    "target": "下一局 →",
+    "ch": 0,
+    "n": 12,
+    "count": 12,
+    "no": 12,
+    "chapter": "第一局",
+    "part": "同构",
+    "mode": "点击",
+    "geom": [
+      [
+        685.76,
+        760.16,
+        52.99,
+        25.27
+      ],
+      [
+        812.51,
+        689.74
+      ],
+      [
+        [
+          723.77,
+          739.04
+        ],
+        [
+          736.3,
+          718.35
+        ],
+        [
+          739.5,
+          730.3
+        ],
+        [
+          747.95,
+          739.33
+        ]
+      ],
+      [
+        [
+          736.01,
+          732.24
+        ],
+        [
+          794.15,
+          699.94
+        ]
+      ]
+    ],
+    "clip": [
+      582.7578125,
+      726.7146915584416,
+      206,
+      66.88311688311688
+    ],
+    "jump": null,
+    "gold": [
+      21,
+      36,
+      243,
+      36
+    ],
+    "image": "screens/a12.jpg"
+  },
+  {
+    "key": "b01",
+    "title": "打开预报",
+    "action": "点底部「预报」。先保持白方块在 F7，怀表也不用单独启动。",
+    "goal": "面板顶部应显示「输入 0」和「反射片 → 平移轨」。",
+    "note": "如果顺序反了，按附录 C 第 1 步调整。想试「检验首口」，先看附录 B。",
+    "target": "预报",
+    "ch": 1,
+    "n": 1,
+    "count": 10,
+    "no": 13,
+    "chapter": "第二局",
+    "part": "闭域",
+    "mode": "点击",
+    "geom": [
+      [
+        685.5,
+        760.16,
+        50.26,
+        25.27
+      ],
+      [
+        582.97,
+        657.63
+      ],
+      [
+        [
+          660.09,
+          734.75
+        ],
+        [
+          636.76,
+          728.39
+        ],
+        [
+          647.37,
+          722.02
+        ],
+        [
+          653.73,
+          711.42
+        ]
+      ],
+      [
+        [
+          650.19,
+          724.85
+        ],
+        [
+          597.82,
+          672.48
+        ]
+      ]
+    ],
+    "clip": [
+      582.5,
+      726.7146915584416,
+      206,
+      66.88311688311688
+    ],
+    "jump": [
+      "可选实验 · 公开预报",
+      "f01"
+    ],
+    "gold": [
+      19,
+      35,
+      347,
+      35
+    ],
+    "image": "screens/b01.jpg"
+  },
+  {
+    "key": "b02",
+    "title": "封存预测，等蓝兔落地",
+    "action": "确认「反射片 → 平移轨」，点右侧「封存预报」。",
+    "goal": "游戏自动运行，约 18 秒后显示「预报 3　实测 3　吻合」。在此之前先别移动白方块。",
+    "note": "从 0 开始，先取负再加 3，结果为 3。先加 3 再取负，结果会变成 −3。",
+    "target": "封存预报",
+    "ch": 1,
+    "n": 2,
+    "count": 10,
+    "no": 14,
+    "chapter": "第二局",
+    "part": "闭域",
+    "mode": "点击",
+    "geom": [
+      [
+        1049.52,
+        247.16,
+        44.26,
+        24.36
+      ],
+      [
+        912.66,
+        295.06
+      ],
+      [
+        [
+          1008.39,
+          261.55
+        ],
+        [
+          992.54,
+          279.81
+        ],
+        [
+          991.4,
+          267.5
+        ],
+        [
+          984.61,
+          257.16
+        ]
+      ],
+      [
+        [
+          995.18,
+          266.17
+        ],
+        [
+          932.48,
+          288.12
+        ]
+      ]
+    ],
+    "clip": [
+      946.515625,
+      213.71469155844156,
+      206,
+      66.88311688311688
+    ],
+    "jump": [
+      "顺序反了怎么办",
+      "o01"
+    ],
+    "gold": [
+      930,
+      188,
+      251,
+      33
+    ],
+    "image": "screens/b02.jpg"
+  },
+  {
+    "key": "b03",
+    "title": "等到实测 3 再开镜架",
+    "action": "先看金框中的「预报 3　实测 3　吻合」，再点右下方的「镜架」。",
+    "goal": "右侧面板上有「校镜」「移动白方块」「交换视点」三个按钮。",
+    "note": "蓝兔落在 G7，白方块原本在 F7。若提前移动，可能正好走到蓝兔的落点。",
+    "target": "镜架",
+    "ch": 1,
+    "n": 3,
+    "count": 10,
+    "no": 15,
+    "chapter": "第二局",
+    "part": "闭域",
+    "mode": "点击",
+    "geom": [
+      [
+        776.5,
+        760.16,
+        50.26,
+        25.27
+      ],
+      [
+        903.25,
+        689.74
+      ],
+      [
+        [
+          813.72,
+          739.48
+        ],
+        [
+          826.25,
+          718.79
+        ],
+        [
+          829.46,
+          730.74
+        ],
+        [
+          837.91,
+          739.77
+        ]
+      ],
+      [
+        [
+          825.96,
+          732.68
+        ],
+        [
+          884.9,
+          699.94
+        ]
+      ]
+    ],
+    "clip": [
+      673.5,
+      726.7146915584416,
+      206,
+      66.88311688311688
+    ],
+    "jump": null,
+    "gold": [
+      597,
+      704,
+      153,
+      28
+    ],
+    "image": "screens/b03.jpg"
+  },
+  {
+    "key": "b04",
+    "title": "第一次校镜",
+    "action": "点右侧镜架面板第一枚按钮「校镜」。",
+    "goal": "读数由「光路未通」变成「反射闭合」，中间的移动按钮亮起。",
+    "note": "镜面需要匹配白方块所在位置。若仍未闭合，检查台灯是否挡住光路。",
+    "target": "校镜",
+    "ch": 1,
+    "n": 4,
+    "count": 10,
+    "no": 16,
+    "chapter": "第二局",
+    "part": "闭域",
+    "mode": "点击",
+    "geom": [
+      [
+        959.59,
+        213.58,
+        30.26,
+        24.36
+      ],
+      [
+        832.53,
+        283.46
+      ],
+      [
+        [
+          931.09,
+          229.25
+        ],
+        [
+          918.48,
+          249.88
+        ],
+        [
+          915.32,
+          237.92
+        ],
+        [
+          906.91,
+          228.85
+        ]
+      ],
+      [
+        [
+          918.83,
+          236
+        ],
+        [
+          850.94,
+          273.34
+        ]
+      ]
+    ],
+    "clip": [
+      856.5859375,
+      180.13656655844156,
+      206,
+      66.88311688311688
+    ],
+    "jump": null,
+    "image": "screens/b04.jpg"
+  },
+  {
+    "key": "b05",
+    "title": "移动白方块",
+    "action": "点中间的「移动白方块」。",
+    "goal": "这次实测从 F7 移到了 G6。面板再次出现「光路未通」。",
+    "note": "新位置由游戏选取，无需手点棋格。移动后生成带有原有记忆的副本。",
+    "target": "移动白方块",
+    "ch": 1,
+    "n": 5,
+    "count": 10,
+    "no": 17,
+    "chapter": "第二局",
+    "part": "闭域",
+    "mode": "点击",
+    "geom": [
+      [
+        1029.14,
+        213.58,
+        51.26,
+        24.36
+      ],
+      [
+        1085.29,
+        347.27
+      ],
+      [
+        [
+          1040.72,
+          241.15
+        ],
+        [
+          1059.92,
+          255.87
+        ],
+        [
+          1047.69,
+          257.75
+        ],
+        [
+          1037.79,
+          265.16
+        ]
+      ],
+      [
+        [
+          1046.14,
+          254.06
+        ],
+        [
+          1077.16,
+          327.9
+        ]
+      ]
+    ],
+    "clip": [
+      926.140625,
+      180.13656655844156,
+      206,
+      66.88311688311688
+    ],
+    "jump": null,
+    "gold": [
+      931,
+      155,
+      165,
+      32
+    ],
+    "image": "screens/b05.jpg"
+  },
+  {
+    "key": "b06",
+    "title": "第二次校镜",
+    "action": "回到面板左边的「校镜」，再点一次。不要再移动白方块。",
+    "goal": "等「反射闭合」再次出现。最右侧的「交换视点」应当可用。",
+    "note": "位置已经改变，旧角度不再适合当前光路。两次校镜之间必须有一次移动。",
+    "target": "校镜",
+    "ch": 1,
+    "n": 6,
+    "count": 10,
+    "no": 18,
+    "chapter": "第二局",
+    "part": "闭域",
+    "mode": "点击",
+    "geom": [
+      [
+        959.59,
+        213.58,
+        30.26,
+        24.36
+      ],
+      [
+        832.53,
+        283.46
+      ],
+      [
+        [
+          931.09,
+          229.25
+        ],
+        [
+          918.48,
+          249.88
+        ],
+        [
+          915.32,
+          237.92
+        ],
+        [
+          906.91,
+          228.85
+        ]
+      ],
+      [
+        [
+          918.83,
+          236
+        ],
+        [
+          850.94,
+          273.34
+        ]
+      ]
+    ],
+    "clip": [
+      856.5859375,
+      180.13656655844156,
+      206,
+      66.88311688311688
+    ],
+    "jump": null,
+    "gold": [
+      931,
+      155,
+      165,
+      32
+    ],
+    "image": "screens/b06.jpg"
+  },
+  {
+    "key": "b07",
+    "title": "交换观察者",
+    "action": "点同一行最右侧的「交换视点」。",
+    "goal": "面板自动合上，左上角变为「你在看谁？谁还在看你？」",
+    "note": "你接管了副本。原来受你控制的白方块仍保留自己的记忆和行动能力。",
+    "target": "交换视点",
+    "ch": 1,
+    "n": 7,
+    "count": 10,
+    "no": 19,
+    "chapter": "第二局",
+    "part": "闭域",
+    "mode": "点击",
+    "geom": [
+      [
+        1112.28,
+        213.58,
+        44.26,
+        24.36
+      ],
+      [
+        1206.19,
+        324.06
+      ],
+      [
+        [
+          1133.63,
+          238.69
+        ],
+        [
+          1156.37,
+          246.92
+        ],
+        [
+          1145.28,
+          252.41
+        ],
+        [
+          1138.08,
+          262.46
+        ]
+      ],
+      [
+        [
+          1142.69,
+          249.36
+        ],
+        [
+          1192.59,
+          308.06
+        ]
+      ]
+    ],
+    "clip": [
+      1009.28125,
+      180.13656655844156,
+      206,
+      66.88311688311688
+    ],
+    "jump": null,
+    "gold": [
+      931,
+      155,
+      165,
+      32
+    ],
+    "image": "screens/b07.jpg"
+  },
+  {
+    "key": "b08",
+    "title": "试着请求合并",
+    "action": "在底部点「请求合并」一次，看看旧我的反应。此步可跳过。",
+    "goal": "按图路线会显示「旧我拒绝合并」。看到拒绝即可继续，别反复点击。",
+    "note": "旧我会考虑当前位置与独立记录。只想让两人共存，可直接点下一页的「共存旁路」。",
+    "target": "请求合并",
+    "ch": 1,
+    "n": 8,
+    "count": 10,
+    "no": 20,
+    "chapter": "第二局",
+    "part": "闭域",
+    "mode": "点击",
+    "geom": [
+      [
+        546.08,
+        760.16,
+        50.53,
+        25.27
+      ],
+      [
+        443.55,
+        657.63
+      ],
+      [
+        [
+          520.65,
+          734.73
+        ],
+        [
+          497.31,
+          728.36
+        ],
+        [
+          507.92,
+          722
+        ],
+        [
+          514.28,
+          711.39
+        ]
+      ],
+      [
+        [
+          510.75,
+          724.83
+        ],
+        [
+          458.4,
+          672.48
+        ]
+      ]
+    ],
+    "clip": [
+      443.078125,
+      726.7146915584416,
+      206,
+      66.88311688311688
+    ],
+    "jump": [
+      "直接看共存旁路",
+      "b09"
+    ],
+    "image": "screens/b08.jpg"
+  },
+  {
+    "key": "b09",
+    "title": "让两个实例共存",
+    "action": "点底部中间的「共存旁路」。",
+    "goal": "出现「两人保留各自记录。铜针旁路将截断追踪。」",
+    "note": "第一局接好的旁路在这里起作用。若提示未接通，仍可去下一局，但进去后应立刻接入高轨。",
+    "target": "共存旁路",
+    "ch": 1,
+    "n": 9,
+    "count": 10,
+    "no": 21,
+    "chapter": "第二局",
+    "part": "闭域",
+    "mode": "点击",
+    "geom": [
+      [
+        637.61,
+        760.16,
+        50.53,
+        25.27
+      ],
+      [
+        496.43,
+        727.08
+      ],
+      [
+        [
+          587.95,
+          748.52
+        ],
+        [
+          564.77,
+          755.42
+        ],
+        [
+          570.43,
+          744.42
+        ],
+        [
+          570.25,
+          732.05
+        ]
+      ],
+      [
+        [
+          574.32,
+          745.33
+        ],
+        [
+          516.88,
+          731.87
+        ]
+      ]
+    ],
+    "clip": [
+      534.609375,
+      726.7146915584416,
+      206,
+      66.88311688311688
+    ],
+    "jump": null,
+    "gold": [
+      559,
+      704,
+      227,
+      28
+    ],
+    "image": "screens/b09.jpg"
+  },
+  {
+    "key": "b10",
+    "title": "进入第三局",
+    "action": "点底部「下一局 →」。先记住下一步要点「译码器」。",
+    "goal": "左上角显示「III 域外」，底部出现「译码器」和「穿过蓝兔」。",
+    "note": "第三局进入时计时已经启动。如果没有旁路保护，先接高轨，之后再看说明。",
+    "target": "下一局 →",
+    "ch": 1,
+    "n": 10,
+    "count": 10,
+    "no": 22,
+    "chapter": "第二局",
+    "part": "闭域",
+    "mode": "点击",
+    "geom": [
+      [
+        639.99,
+        760.16,
+        52.99,
+        25.27
+      ],
+      [
+        498.82,
+        727.08
+      ],
+      [
+        [
+          588.54,
+          748.1
+        ],
+        [
+          565.35,
+          754.99
+        ],
+        [
+          571.01,
+          744
+        ],
+        [
+          570.83,
+          731.63
+        ]
+      ],
+      [
+        [
+          574.91,
+          744.91
+        ],
+        [
+          519.26,
+          731.87
+        ]
+      ]
+    ],
+    "clip": [
+      536.9921875,
+      726.7146915584416,
+      206,
+      66.88311688311688
+    ],
+    "jump": null,
+    "gold": [
+      531,
+      704,
+      285,
+      28
+    ],
+    "image": "screens/b10.jpg"
+  },
+  {
+    "key": "c01",
+    "title": "先打开译码器",
+    "action": "点底部左起第二个按钮「译码器」。",
+    "goal": "右侧出现四个角度、当前信号，以及「接入高轨」。",
+    "note": "如果看到「旁路保护中」，说明第二局的选择已经生效。即使有旁路，仍需接通双轨。",
+    "target": "译码器",
+    "ch": 2,
+    "n": 1,
+    "count": 17,
+    "no": 23,
+    "chapter": "第三局",
+    "part": "域外",
+    "mode": "点击",
+    "geom": [
+      [
+        548.73,
+        760.16,
+        50.26,
+        25.27
+      ],
+      [
+        446.2,
+        657.63
+      ],
+      [
+        [
+          523.33,
+          734.75
+        ],
+        [
+          499.99,
+          728.39
+        ],
+        [
+          510.6,
+          722.02
+        ],
+        [
+          516.96,
+          711.42
+        ]
+      ],
+      [
+        [
+          513.43,
+          724.85
+        ],
+        [
+          461.05,
+          672.48
+        ]
+      ]
+    ],
+    "clip": [
+      445.734375,
+      726.7146915584416,
+      206,
+      66.88311688311688
+    ],
+    "jump": null,
+    "image": "screens/c01.jpg"
+  },
+  {
+    "key": "c02",
+    "title": "接入高轨",
+    "action": "在右侧面板点「接入高轨」。",
+    "goal": "检查四种编码是否为 00 / 01 / 10 / 11，且显示「四档可分」。",
+    "note": "单轨只有 0 和 1 两种状态。双轨有四种组合，正好能区分四个角度。",
+    "target": "接入高轨",
+    "ch": 2,
+    "n": 2,
+    "count": 17,
+    "no": 24,
+    "chapter": "第三局",
+    "part": "域外",
+    "mode": "点击",
+    "geom": [
+      [
+        973.17,
+        266.16,
+        44.26,
+        24.36
+      ],
+      [
+        840.94,
+        325.66
+      ],
+      [
+        [
+          935.26,
+          283.22
+        ],
+        [
+          921.03,
+          302.78
+        ],
+        [
+          918.85,
+          290.6
+        ],
+        [
+          911.19,
+          280.89
+        ]
+      ],
+      [
+        [
+          922.49,
+          288.96
+        ],
+        [
+          860.09,
+          317.04
+        ]
+      ]
+    ],
+    "clip": [
+      870.171875,
+      232.71469155844156,
+      206,
+      66.88311688311688
+    ],
+    "jump": [
+      "可选实验 · 遮住低轨",
+      "d01"
+    ],
+    "image": "screens/c02.jpg"
+  },
+  {
+    "key": "c03",
+    "title": "确认四档可分",
+    "action": "看到「四档可分」后，点面板右上角「合上 ×」。",
+    "goal": "底部提示「可逆，咬合路径已断开」。现在可以进入蓝兔。",
+    "note": "若读到 00 / 00 / 10 / 10，说明低轨被遮住。点「移开挡片」再合上，见附录 C。",
+    "target": "合上 ×",
+    "ch": 2,
+    "n": 3,
+    "count": 17,
+    "no": 25,
+    "chapter": "第三局",
+    "part": "域外",
+    "mode": "点击",
+    "geom": [
+      [
+        1205.08,
+        122,
+        37.82,
+        24.36
+      ],
+      [
+        1060.09,
+        123.45
+      ],
+      [
+        [
+          1163.26,
+          122.42
+        ],
+        [
+          1142.38,
+          134.63
+        ],
+        [
+          1145.26,
+          122.6
+        ],
+        [
+          1142.14,
+          110.63
+        ]
+      ],
+      [
+        [
+          1149.26,
+          122.56
+        ],
+        [
+          1081.08,
+          123.24
+        ]
+      ]
+    ],
+    "clip": [
+      1074,
+      88.55844155844156,
+      206,
+      66.88311688311688
+    ],
+    "jump": [
+      "信号重合怎么办",
+      "d02"
+    ],
+    "gold": [
+      931,
+      156,
+      233,
+      87
+    ],
+    "image": "screens/c03.jpg"
+  },
+  {
+    "key": "c04",
+    "title": "穿过蓝兔",
+    "action": "点底部「穿过蓝兔」。",
+    "goal": "镜头从棋盘回到书房，左上角显示「旧室」。",
+    "note": "这是第一局留存下来的旧世界。进去后，留意底部按钮已经换了一组。",
+    "target": "穿过蓝兔",
+    "ch": 2,
+    "n": 4,
+    "count": 17,
+    "no": 26,
+    "chapter": "第三局",
+    "part": "域外",
+    "mode": "点击",
+    "geom": [
+      [
+        640,
+        760.16,
+        50.53,
+        25.27
+      ],
+      [
+        742.53,
+        657.63
+      ],
+      [
+        [
+          665.43,
+          734.73
+        ],
+        [
+          671.79,
+          711.39
+        ],
+        [
+          678.16,
+          722
+        ],
+        [
+          688.77,
+          728.36
+        ]
+      ],
+      [
+        [
+          675.33,
+          724.83
+        ],
+        [
+          727.68,
+          672.48
+        ]
+      ]
+    ],
+    "clip": [
+      537,
+      726.7146915584416,
+      206,
+      66.88311688311688
+    ],
+    "jump": null,
+    "image": "screens/c04.jpg"
+  },
+  {
+    "key": "c05",
+    "title": "在旧室留下地标",
+    "action": "点底部最左侧「留下地标」。这是可选操作。",
+    "goal": "按钮会变为「移除地标」。不要再点它。",
+    "note": "稍后再进来时，可以利用这个标记确认旧世界保留了上一次访问的改变。",
+    "target": "留下地标",
+    "ch": 2,
+    "n": 5,
+    "count": 17,
+    "no": 27,
+    "chapter": "第三局",
+    "part": "域外",
+    "mode": "点击",
+    "geom": [
+      [
+        548.47,
+        760.16,
+        50.53,
+        25.27
+      ],
+      [
+        445.94,
+        657.63
+      ],
+      [
+        [
+          523.04,
+          734.73
+        ],
+        [
+          499.7,
+          728.36
+        ],
+        [
+          510.31,
+          722
+        ],
+        [
+          516.67,
+          711.39
+        ]
+      ],
+      [
+        [
+          513.14,
+          724.83
+        ],
+        [
+          460.79,
+          672.48
+        ]
+      ]
+    ],
+    "clip": [
+      445.46875,
+      726.7146915584416,
+      206,
+      66.88311688311688
+    ],
+    "jump": null,
+    "image": "screens/c05.jpg"
+  },
+  {
+    "key": "c06",
+    "title": "邀请旧我同行",
+    "action": "点底部中间的「邀请旧我」。这一步必须完成。",
+    "goal": "确认按钮变成灰色的「旧我同行」。",
+    "note": "旧我会把自己的记忆带回本层。只留下地标，无法满足重构所需的观察者条件。",
+    "target": "邀请旧我",
+    "ch": 2,
+    "n": 6,
+    "count": 17,
+    "no": 28,
+    "chapter": "第三局",
+    "part": "域外",
+    "mode": "点击",
+    "geom": [
+      [
+        640,
+        760.16,
+        50.53,
+        25.27
+      ],
+      [
+        742.53,
+        657.63
+      ],
+      [
+        [
+          665.43,
+          734.73
+        ],
+        [
+          671.79,
+          711.39
+        ],
+        [
+          678.16,
+          722
+        ],
+        [
+          688.77,
+          728.36
+        ]
+      ],
+      [
+        [
+          675.33,
+          724.83
+        ],
+        [
+          727.68,
+          672.48
+        ]
+      ]
+    ],
+    "clip": [
+      537,
+      726.7146915584416,
+      206,
+      66.88311688311688
+    ],
+    "jump": null,
+    "gold": [
+      509,
+      745,
+      79,
+      30
+    ],
+    "image": "screens/c06.jpg"
+  },
+  {
+    "key": "c07",
+    "title": "带着旧我返回",
+    "action": "看到「旧我同行」后，点底部右侧「返回本层」。",
+    "goal": "左上角重新显示「III 域外」。底部重新出现「检查 X」。",
+    "note": "这一进一出建立了本层与旧室之间的联系。想复查地标，可看附录 C 第 4 步。",
+    "target": "返回本层",
+    "ch": 2,
+    "n": 7,
+    "count": 17,
+    "no": 29,
+    "chapter": "第三局",
+    "part": "域外",
+    "mode": "点击",
+    "geom": [
+      [
+        731.53,
+        760.16,
+        50.53,
+        25.27
+      ],
+      [
+        858.28,
+        689.74
+      ],
+      [
+        [
+          768.84,
+          739.43
+        ],
+        [
+          781.37,
+          718.74
+        ],
+        [
+          784.57,
+          730.69
+        ],
+        [
+          793.02,
+          739.72
+        ]
+      ],
+      [
+        [
+          781.07,
+          732.63
+        ],
+        [
+          839.93,
+          699.94
+        ]
+      ]
+    ],
+    "clip": [
+      628.53125,
+      726.7146915584416,
+      206,
+      66.88311688311688
+    ],
+    "jump": [
+      "可选实验 · 验证地标",
+      "d03"
+    ],
+    "gold": [
+      601,
+      745,
+      79,
+      30
+    ],
+    "image": "screens/c07.jpg"
+  },
+  {
+    "key": "c08",
+    "title": "重新检查 X",
+    "action": "在底栏找到「检查 X」，点一次。此时先不要点「题记」。",
+    "goal": "立方架重新出现，显示「铜针已断开」。",
+    "note": "X 沿用了第一局的构造。第三局还需要你亲自确认这份构造。",
+    "target": "检查 X",
+    "ch": 2,
+    "n": 8,
+    "count": 17,
+    "no": 30,
+    "chapter": "第三局",
+    "part": "域外",
+    "mode": "点击",
+    "geom": [
+      [
+        685.77,
+        760.16,
+        50.26,
+        25.27
+      ],
+      [
+        583.24,
+        657.63
+      ],
+      [
+        [
+          660.36,
+          734.75
+        ],
+        [
+          637.02,
+          728.39
+        ],
+        [
+          647.63,
+          722.02
+        ],
+        [
+          654,
+          711.42
+        ]
+      ],
+      [
+        [
+          650.46,
+          724.85
+        ],
+        [
+          598.08,
+          672.48
+        ]
+      ]
+    ],
+    "clip": [
+      582.765625,
+      726.7146915584416,
+      206,
+      66.88311688311688
+    ],
+    "jump": [
+      "回旧室复查地标",
+      "d03"
+    ],
+    "image": "screens/c08.jpg"
+  },
+  {
+    "key": "c09",
+    "title": "原样扣下锁扣",
+    "action": "保持四个构件原样，直接点底部金色「扣下锁扣」。",
+    "goal": "回到书房，底部显示「三屏观测复验通过。000 触点断开。」",
+    "note": "这里不用再转一格。你要提交的是已经验证过、能让铜针断开的那份结构。",
+    "target": "扣下锁扣",
+    "ch": 2,
+    "n": 9,
+    "count": 17,
+    "no": 31,
+    "chapter": "第三局",
+    "part": "域外",
+    "mode": "点击",
+    "geom": [
+      [
+        867.5,
+        760.16,
+        50.53,
+        25.27
+      ],
+      [
+        970.03,
+        657.63
+      ],
+      [
+        [
+          892.93,
+          734.73
+        ],
+        [
+          899.29,
+          711.39
+        ],
+        [
+          905.66,
+          722
+        ],
+        [
+          916.27,
+          728.36
+        ]
+      ],
+      [
+        [
+          902.83,
+          724.83
+        ],
+        [
+          955.18,
+          672.48
+        ]
+      ]
+    ],
+    "clip": [
+      764.5,
+      726.7146915584416,
+      206,
+      66.88311688311688
+    ],
+    "jump": null,
+    "image": "screens/c09.jpg"
+  },
+  {
+    "key": "c10",
+    "title": "再次打开译码器",
+    "action": "点底栏左侧「译码器」，回到编码面板。",
+    "goal": "找到「保留几份编码？」下面的三个按钮。",
+    "note": "上次解决了四个角度能否区分。这次要解决记录被删除或改写后能否还原。",
+    "target": "译码器",
+    "ch": 2,
+    "n": 10,
+    "count": 17,
+    "no": 32,
+    "chapter": "第三局",
+    "part": "域外",
+    "mode": "点击",
+    "geom": [
+      [
+        503.23,
+        760.16,
+        50.26,
+        25.27
+      ],
+      [
+        376.48,
+        689.74
+      ],
+      [
+        [
+          466.01,
+          739.48
+        ],
+        [
+          441.83,
+          739.77
+        ],
+        [
+          450.28,
+          730.74
+        ],
+        [
+          453.48,
+          718.79
+        ]
+      ],
+      [
+        [
+          453.77,
+          732.68
+        ],
+        [
+          394.84,
+          699.94
+        ]
+      ]
+    ],
+    "clip": [
+      400.234375,
+      726.7146915584416,
+      206,
+      66.88311688311688
+    ],
+    "jump": null,
+    "image": "screens/c10.jpg"
+  },
+  {
+    "key": "c11",
+    "title": "保留三份编码",
+    "action": "点数量选项中最右边的「3 份」。",
+    "goal": "等待「可恢复　已检验 18 项」。如果仍是 6 项，说明选中的是 1 份。",
+    "note": "例如 111 被改成 101，仍有两位支持 1。若只有两份，01 就无法判断哪一位有误。",
+    "target": "3 份",
+    "ch": 2,
+    "n": 11,
+    "count": 17,
+    "no": 33,
+    "chapter": "第三局",
+    "part": "域外",
+    "mode": "点击",
+    "geom": [
+      [
+        1055.59,
+        347.34,
+        29.78,
+        24.36
+      ],
+      [
+        1142.59,
+        463.34
+      ],
+      [
+        [
+          1073.56,
+          371.31
+        ],
+        [
+          1095.76,
+          380.91
+        ],
+        [
+          1084.36,
+          385.71
+        ],
+        [
+          1076.56,
+          395.31
+        ]
+      ],
+      [
+        [
+          1081.96,
+          382.51
+        ],
+        [
+          1129.99,
+          446.54
+        ]
+      ]
+    ],
+    "clip": [
+      952.5859375,
+      313.9021915584416,
+      206,
+      66.88311688311688
+    ],
+    "jump": null,
+    "image": "screens/c11.jpg"
+  },
+  {
+    "key": "c12",
+    "title": "核对 18 项检验",
+    "action": "确认显示「可恢复」和「18 项」后，点右上角「合上 ×」。",
+    "goal": "返回书房，右下角的金色「重构」可供使用。",
+    "note": "玩家、副本、蓝兔各读 3 份。每份各试删除或翻转一次，共 3 × 3 × 2 = 18 项。",
+    "target": "合上 ×",
+    "ch": 2,
+    "n": 12,
+    "count": 17,
+    "no": 34,
+    "chapter": "第三局",
+    "part": "域外",
+    "mode": "点击",
+    "geom": [
+      [
+        1205.08,
+        122,
+        37.82,
+        24.36
+      ],
+      [
+        1060.09,
+        123.45
+      ],
+      [
+        [
+          1163.26,
+          122.42
+        ],
+        [
+          1142.38,
+          134.63
+        ],
+        [
+          1145.26,
+          122.6
+        ],
+        [
+          1142.14,
+          110.63
+        ]
+      ],
+      [
+        [
+          1149.26,
+          122.56
+        ],
+        [
+          1081.08,
+          123.24
+        ]
+      ]
+    ],
+    "clip": [
+      1074,
+      88.55844155844156,
+      206,
+      66.88311688311688
+    ],
+    "jump": null,
+    "gold": [
+      930,
+      367,
+      214,
+      35
+    ],
+    "image": "screens/c12.jpg"
+  },
+  {
+    "key": "c13",
+    "title": "重构世界",
+    "action": "点底部最右侧金色「重构」。",
+    "goal": "第一个结局出现，左上角写着「此世界可以永远存在。」",
+    "note": "如果提示「未证」，依次检查旧我同行、返回本层、提交 X、四档可分和三份编码。",
+    "target": "重构",
+    "ch": 2,
+    "n": 13,
+    "count": 17,
+    "no": 35,
+    "chapter": "第三局",
+    "part": "域外",
+    "mode": "点击",
+    "geom": [
+      [
+        867.77,
+        760.16,
+        50.26,
+        25.27
+      ],
+      [
+        970.3,
+        657.63
+      ],
+      [
+        [
+          893.17,
+          734.75
+        ],
+        [
+          899.54,
+          711.42
+        ],
+        [
+          905.9,
+          722.02
+        ],
+        [
+          916.51,
+          728.39
+        ]
+      ],
+      [
+        [
+          903.07,
+          724.85
+        ],
+        [
+          955.45,
+          672.48
+        ]
+      ]
+    ],
+    "clip": [
+      764.765625,
+      726.7146915584416,
+      206,
+      66.88311688311688
+    ],
+    "jump": null,
+    "image": "screens/c13.jpg"
+  },
+  {
+    "key": "c14",
+    "title": "保留第一个结局",
+    "action": "读完「此世界可以永远存在」后，点右下方的「另写一句」。",
+    "goal": "打开「题记」面板。请避开旁边的「重新开始」，否则会回到第一局。",
+    "note": "形式证明覆盖的是两次修复之间发生一次删除或翻转的情况。接下来的一句话由你决定。",
+    "target": "另写一句",
+    "ch": 2,
+    "n": 14,
+    "count": 17,
+    "no": 36,
+    "chapter": "第三局",
+    "part": "域外",
+    "mode": "点击",
+    "geom": [
+      [
+        731.53,
+        760.16,
+        50.53,
+        25.27
+      ],
+      [
+        834.06,
+        657.63
+      ],
+      [
+        [
+          756.96,
+          734.73
+        ],
+        [
+          763.33,
+          711.39
+        ],
+        [
+          769.69,
+          722
+        ],
+        [
+          780.3,
+          728.36
+        ]
+      ],
+      [
+        [
+          766.86,
+          724.83
+        ],
+        [
+          819.21,
+          672.48
+        ]
+      ]
+    ],
+    "clip": [
+      628.53125,
+      726.7146915584416,
+      206,
+      66.88311688311688
+    ],
+    "jump": [
+      "回看第一局",
+      "a01"
+    ],
+    "gold": [
+      21,
+      36,
+      223,
+      36
+    ],
+    "image": "screens/c14.jpg"
+  },
+  {
+    "key": "c15",
+    "title": "写下自己的题记",
+    "action": "点输入框，写下任意一句话。例如「我仍记得那盏小灯。」",
+    "goal": "输入框里出现文字后，再去下一步点「写入」。",
+    "note": "想用默认句子，可以按附录 C 第 6 步点「盖印填入」。这两种方法任选其一。",
+    "target": "题记输入框",
+    "ch": 2,
+    "n": 15,
+    "count": 17,
+    "no": 37,
+    "chapter": "第三局",
+    "part": "域外",
+    "mode": "输入",
+    "geom": [
+      [
+        1088,
+        244.16,
+        162.53,
+        24.36
+      ],
+      [
+        1166.16,
+        366.29
+      ],
+      [
+        [
+          1105.68,
+          271.77
+        ],
+        [
+          1127.1,
+          282.99
+        ],
+        [
+          1115.38,
+          286.93
+        ],
+        [
+          1106.89,
+          295.93
+        ]
+      ],
+      [
+        [
+          1113.22,
+          283.57
+        ],
+        [
+          1154.84,
+          348.6
+        ]
+      ]
+    ],
+    "clip": [
+      914,
+      187.6627435064935,
+      348,
+      112.98701298701299
+    ],
+    "jump": [
+      "改用预设题记",
+      "d05"
+    ],
+    "image": "screens/c15.jpg"
+  },
+  {
+    "key": "c16",
+    "title": "将题记写入世界",
+    "action": "确认句子无误，点输入框下方右边的「写入」。",
+    "goal": "等待约 2 秒，画面展开。不要在等待时点击「重新开始」。",
+    "note": "系统能检验结构能否复原。至于你愿意为这个世界保留什么，取决于刚才写下的话。",
+    "target": "写入",
+    "ch": 2,
+    "n": 16,
+    "count": 17,
+    "no": 38,
+    "chapter": "第三局",
+    "part": "域外",
+    "mode": "点击",
+    "geom": [
+      [
+        1035.93,
+        284.16,
+        30.26,
+        24.36
+      ],
+      [
+        966.05,
+        411.21
+      ],
+      [
+        [
+          1021.75,
+          309.94
+        ],
+        [
+          1022.15,
+          334.12
+        ],
+        [
+          1013.08,
+          325.71
+        ],
+        [
+          1001.12,
+          322.55
+        ]
+      ],
+      [
+        [
+          1015,
+          322.2
+        ],
+        [
+          976.17,
+          392.81
+        ]
+      ]
+    ],
+    "clip": [
+      932.9296875,
+      250.71469155844156,
+      206,
+      66.88311688311688
+    ],
+    "jump": null,
+    "image": "screens/c16.jpg"
+  },
+  {
+    "key": "c17",
+    "title": "看完第二个结局",
+    "action": "读左上角「6.41　世界的意义在世界之外。」到这里不用再点。",
+    "goal": "底部保留着你写下的题记。看到这两处文字，两个结局都已完成。",
+    "note": "想停在结尾就留在这里。「重新开始」会返回第一局。攻略最后还有可选实验与排错图解。",
+    "target": "结局题记",
+    "ch": 2,
+    "n": 17,
+    "count": 17,
+    "no": 39,
+    "chapter": "第三局",
+    "part": "域外",
+    "mode": "结局确认",
+    "geom": [
+      [
+        157.98,
+        54,
+        140.98,
+        16
+      ],
+      [
+        290.21,
+        113.5
+      ],
+      [
+        [
+          196.11,
+          71.16
+        ],
+        [
+          220.18,
+          68.83
+        ],
+        [
+          212.52,
+          78.54
+        ],
+        [
+          210.33,
+          90.72
+        ]
+      ],
+      [
+        [
+          208.88,
+          76.9
+        ],
+        [
+          271.06,
+          104.89
+        ]
+      ]
+    ],
+    "clip": [
+      5,
+      4.329748376623378,
+      305.96875,
+      99.34050324675324
+    ],
+    "jump": null,
+    "gold": [
+      598,
+      701,
+      151,
+      34
+    ],
+    "image": "screens/c17.jpg"
+  },
+  {
+    "key": "p01",
+    "title": "在角门失效后打开纸夹",
+    "action": "从第一局第 3 步进入。等角门消失，点书桌左下方笔记本上的「纸夹」。",
+    "goal": "右侧应出现两种测量选项。请尽快完成下面两步，再进入 X 冻结时间。",
+    "note": "这是可选实验。只想通关时直接按第一局第 4 步进入 X。",
+    "target": "纸夹",
+    "ch": 3,
+    "n": 1,
+    "count": 10,
+    "no": 40,
+    "chapter": "附录 A",
+    "part": "纸夹冲突",
+    "mode": "点击",
+    "geom": [
+      [
+        249.55,
+        503.3,
+        30.22,
+        21
+      ],
+      [
+        166.39,
+        384.51
+      ],
+      [
+        [
+          234.03,
+          481.14
+        ],
+        [
+          212.16,
+          470.81
+        ],
+        [
+          223.71,
+          466.39
+        ],
+        [
+          231.82,
+          457.05
+        ]
+      ],
+      [
+        [
+          226.01,
+          469.67
+        ],
+        [
+          178.44,
+          401.71
+        ]
+      ]
+    ],
+    "clip": [
+      146.546875,
+      469.8553165584416,
+      206,
+      66.88311688311688
+    ],
+    "jump": null,
+    "gold": [
+      101,
+      748,
+      197,
+      28
+    ],
+    "image": "screens/p01.jpg"
+  },
+  {
+    "key": "p02",
+    "title": "只夹住 000 的占位",
+    "action": "在面板左侧点「夹住 000 占位」。保留旁边的「夹住铜针接触」不动。",
+    "goal": "面板会收起，棋盘多出一张「Ⅱ 抽出纸条」。",
+    "note": "记录写下 000 里有方块。接下来的构造除了要保留投影，还要符合这条记录。",
+    "target": "夹住 000 占位",
+    "ch": 3,
+    "n": 2,
+    "count": 10,
+    "no": 41,
+    "chapter": "附录 A",
+    "part": "纸夹冲突",
+    "mode": "点击",
+    "geom": [
+      [
+        989.92,
+        213.58,
+        61.51,
+        24.36
+      ],
+      [
+        871.13,
+        296.73
+      ],
+      [
+        [
+          956.36,
+          237.07
+        ],
+        [
+          946.03,
+          258.95
+        ],
+        [
+          941.61,
+          247.4
+        ],
+        [
+          932.27,
+          239.29
+        ]
+      ],
+      [
+        [
+          944.89,
+          245.1
+        ],
+        [
+          888.34,
+          284.69
+        ]
+      ]
+    ],
+    "clip": [
+      886.921875,
+      180.13656655844156,
+      206,
+      66.88311688311688
+    ],
+    "jump": null,
+    "image": "screens/p02.jpg"
+  },
+  {
+    "key": "s04",
+    "title": "马上进入冻结状态",
+    "action": "点棋盘中间的「X · 冻结」。先保留纸条。",
+    "goal": "看到「时间冻结」，再继续查看装置。",
+    "note": "纸条还在时，即使三面影子完全一致，000 的测量也会限制你能提交的构造。",
+    "target": "X · 冻结",
+    "ch": 3,
+    "n": 3,
+    "count": 10,
+    "no": 42,
+    "chapter": "附录 A",
+    "part": "纸夹冲突",
+    "mode": "点击",
+    "geom": [
+      [
+        616.49,
+        405.3,
+        40.47,
+        21
+      ],
+      [
+        492.16,
+        330.69
+      ],
+      [
+        [
+          586.59,
+          387.36
+        ],
+        [
+          562.41,
+          386.84
+        ],
+        [
+          571.16,
+          378.09
+        ],
+        [
+          574.76,
+          366.26
+        ]
+      ],
+      [
+        [
+          574.59,
+          380.15
+        ],
+        [
+          510.16,
+          341.5
+        ]
+      ]
+    ],
+    "clip": [
+      513.4921875,
+      371.8553165584416,
+      206,
+      66.88311688311688
+    ],
+    "jump": null,
+    "gold": [
+      101,
+      748,
+      235,
+      28
+    ],
+    "image": "screens/s04.jpg"
+  },
+  {
+    "key": "s05",
+    "title": "选择侧屏的光束",
+    "action": "点左侧透明屏左上格的空白区域，避开白方块。",
+    "goal": "所选光束亮起，屏幕上方显示对应的候选格数。",
+    "note": "选中这条光束是为了比较旋转前后的距离。它本身不会把测量固定到纸夹上。",
+    "target": "侧屏左上格",
+    "ch": 3,
+    "n": 4,
+    "count": 10,
+    "no": 43,
+    "chapter": "附录 A",
+    "part": "纸夹冲突",
+    "mode": "点击",
+    "geom": [
+      [
+        449,
+        319,
+        39.45,
+        45.42
+      ],
+      [
+        330.21,
+        235.85
+      ],
+      [
+        [
+          412.02,
+          293.11
+        ],
+        [
+          387.93,
+          290.9
+        ],
+        [
+          397.27,
+          282.79
+        ],
+        [
+          401.7,
+          271.24
+        ]
+      ],
+      [
+        [
+          400.55,
+          285.08
+        ],
+        [
+          347.42,
+          247.89
+        ]
+      ]
+    ],
+    "clip": [
+      295,
+      269,
+      308,
+      100
+    ],
+    "jump": null,
+    "image": "screens/s05.jpg"
+  },
+  {
+    "key": "s06",
+    "title": "装好探针",
+    "action": "点左下角的「装探针」，保留安装状态。",
+    "goal": "确认出现侧屏 11 的测量读数，按钮变成「拔探针」。",
+    "note": "稍后仍然要接通旁路。若这里已经显示「拔探针」，可以直接看下一页。",
+    "target": "装探针",
+    "ch": 3,
+    "n": 5,
+    "count": 10,
+    "no": 44,
+    "chapter": "附录 A",
+    "part": "纸夹冲突",
+    "mode": "点击",
+    "geom": [
+      [
+        307,
+        568,
+        50.77,
+        28.68
+      ],
+      [
+        216.42,
+        454.77
+      ],
+      [
+        [
+          283.59,
+          538.74
+        ],
+        [
+          261.1,
+          529.84
+        ],
+        [
+          272.35,
+          524.69
+        ],
+        [
+          279.84,
+          514.85
+        ]
+      ],
+      [
+        [
+          274.85,
+          527.81
+        ],
+        [
+          229.54,
+          471.17
+        ]
+      ]
+    ],
+    "clip": [
+      200.74,
+      533.5,
+      212.52,
+      69
+    ],
+    "jump": null,
+    "image": "screens/s06.jpg"
+  },
+  {
+    "key": "s07",
+    "title": "主动制造一次冲突",
+    "action": "点击底栏「转一格」一次。",
+    "goal": "等到「铜针已断开」和「Ⅱ 纸夹冲突」同时出现。",
+    "note": "方块离开了 000。新结构的投影仍然正确，却不再满足纸条上写下的条件。",
+    "target": "转一格",
+    "ch": 3,
+    "n": 6,
+    "count": 10,
+    "no": 45,
+    "chapter": "附录 A",
+    "part": "纸夹冲突",
+    "mode": "点击",
+    "geom": [
+      [
+        503.23,
+        760.16,
+        50.26,
+        25.27
+      ],
+      [
+        376.48,
+        689.74
+      ],
+      [
+        [
+          466.01,
+          739.48
+        ],
+        [
+          441.83,
+          739.77
+        ],
+        [
+          450.28,
+          730.74
+        ],
+        [
+          453.48,
+          718.79
+        ]
+      ],
+      [
+        [
+          453.77,
+          732.68
+        ],
+        [
+          394.84,
+          699.94
+        ]
+      ]
+    ],
+    "clip": [
+      400.234375,
+      726.7146915584416,
+      206,
+      66.88311688311688
+    ],
+    "jump": null,
+    "image": "screens/s07.jpg"
+  },
+  {
+    "key": "p03",
+    "title": "让游戏保存冲突草稿",
+    "action": "点「扣下锁扣」一次。这次提交会被拒绝。如果已经看到拒绝提示，直接看下一步。",
+    "goal": "「拒绝提交。纸夹仍固定着旧测量。」出现后再退出。",
+    "note": "这次尝试会留下被拒绝的草稿。删去纸条后，就可以把同一份构造取回来。",
+    "target": "扣下锁扣",
+    "ch": 3,
+    "n": 7,
+    "count": 10,
+    "no": 46,
+    "chapter": "附录 A",
+    "part": "纸夹冲突",
+    "mode": "点击",
+    "geom": [
+      [
+        867.5,
+        760.16,
+        50.53,
+        25.27
+      ],
+      [
+        970.03,
+        657.63
+      ],
+      [
+        [
+          892.93,
+          734.73
+        ],
+        [
+          899.29,
+          711.39
+        ],
+        [
+          905.66,
+          722
+        ],
+        [
+          916.27,
+          728.36
+        ]
+      ],
+      [
+        [
+          902.83,
+          724.83
+        ],
+        [
+          955.18,
+          672.48
+        ]
+      ]
+    ],
+    "clip": [
+      764.5,
+      726.7146915584416,
+      206,
+      66.88311688311688
+    ],
+    "jump": null,
+    "image": "screens/p03.jpg"
+  },
+  {
+    "key": "p04",
+    "title": "退出冻结装置",
+    "action": "点底栏右侧的「退出」。",
+    "goal": "返回书桌后找「Ⅱ 抽出纸条」。时间会继续走动。",
+    "note": "接下来要改变的是约束记录。此时先别撤销已经转好的内架。",
+    "target": "退出",
+    "ch": 3,
+    "n": 8,
+    "count": 10,
+    "no": 47,
+    "chapter": "附录 A",
+    "part": "纸夹冲突",
+    "mode": "点击",
+    "geom": [
+      [
+        776.23,
+        760.16,
+        50.26,
+        25.27
+      ],
+      [
+        878.76,
+        657.63
+      ],
+      [
+        [
+          801.64,
+          734.75
+        ],
+        [
+          808,
+          711.42
+        ],
+        [
+          814.37,
+          722.02
+        ],
+        [
+          824.98,
+          728.39
+        ]
+      ],
+      [
+        [
+          811.54,
+          724.85
+        ],
+        [
+          863.92,
+          672.48
+        ]
+      ]
+    ],
+    "clip": [
+      673.234375,
+      726.7146915584416,
+      206,
+      66.88311688311688
+    ],
+    "jump": null,
+    "image": "screens/p04.jpg"
+  },
+  {
+    "key": "p05",
+    "title": "让蓝兔吞掉纸条",
+    "action": "点棋盘上的「Ⅱ 抽出纸条」，等约 3.5 秒。",
+    "goal": "等到「释放 000 占据」出现再继续。无需拖动纸条。",
+    "note": "如果还固定了接触记录，按附录 D 第 2 步再抽出铜片。等蓝兔吃完再取回草稿。",
+    "target": "Ⅱ 抽出纸条",
+    "ch": 3,
+    "n": 9,
+    "count": 10,
+    "no": 48,
+    "chapter": "附录 A",
+    "part": "纸夹冲突",
+    "mode": "点击",
+    "geom": [
+      [
+        576.4,
+        369.3,
+        51.7,
+        21
+      ],
+      [
+        449.35,
+        299.42
+      ],
+      [
+        [
+          542.18,
+          350.48
+        ],
+        [
+          518,
+          350.87
+        ],
+        [
+          526.41,
+          341.8
+        ],
+        [
+          529.56,
+          329.84
+        ]
+      ],
+      [
+        [
+          529.91,
+          343.73
+        ],
+        [
+          467.75,
+          309.54
+        ]
+      ]
+    ],
+    "clip": [
+      473.3984375,
+      335.8553165584416,
+      206,
+      66.88311688311688
+    ],
+    "jump": [
+      "还夹住了铜针",
+      "w01"
+    ],
+    "image": "screens/p05.jpg"
+  },
+  {
+    "key": "p06",
+    "title": "取回草稿并接回主线",
+    "action": "点底栏「取回草稿」。看到「铜针已断开」就保持原样，不要再转。",
+    "goal": "回到第一局第 8 步，点「刻度」，继续接通旁路和提交。",
+    "note": "纸条被吃掉后，构造本身没有改变。改变的是世界要求它满足的条件。",
+    "target": "取回草稿",
+    "ch": 3,
+    "n": 10,
+    "count": 10,
+    "no": 49,
+    "chapter": "附录 A",
+    "part": "纸夹冲突",
+    "mode": "点击",
+    "geom": [
+      [
+        776.5,
+        760.16,
+        50.53,
+        25.27
+      ],
+      [
+        903.25,
+        689.74
+      ],
+      [
+        [
+          813.81,
+          739.43
+        ],
+        [
+          826.33,
+          718.74
+        ],
+        [
+          829.54,
+          730.69
+        ],
+        [
+          837.99,
+          739.72
+        ]
+      ],
+      [
+        [
+          826.04,
+          732.63
+        ],
+        [
+          884.9,
+          699.94
+        ]
+      ]
+    ],
+    "clip": [
+      673.5,
+      726.7146915584416,
+      206,
+      66.88311688311688
+    ],
+    "jump": [
+      "返回主线 · 第一局 08",
+      "a08"
+    ],
+    "gold": [
+      518,
+      704,
+      203,
+      28
+    ],
+    "image": "screens/p06.jpg"
+  },
+  {
+    "key": "f01",
+    "title": "在正式预报前做实验",
+    "action": "第二局刚开始时，点底栏「预报」。这次先别点「封存预报」。",
+    "goal": "找到预报面板下半部分的「若兔子能读到对它的预测？」。",
+    "note": "实验会改动当前局。做完需要按第 5、6 步复位这一局，再回到主线。",
+    "target": "预报",
+    "ch": 4,
+    "n": 1,
+    "count": 6,
+    "no": 50,
+    "chapter": "附录 B",
+    "part": "公开预报",
+    "mode": "点击",
+    "geom": [
+      [
+        685.5,
+        760.16,
+        50.26,
+        25.27
+      ],
+      [
+        582.97,
+        657.63
+      ],
+      [
+        [
+          660.09,
+          734.75
+        ],
+        [
+          636.76,
+          728.39
+        ],
+        [
+          647.37,
+          722.02
+        ],
+        [
+          653.73,
+          711.42
+        ]
+      ],
+      [
+        [
+          650.19,
+          724.85
+        ],
+        [
+          597.82,
+          672.48
+        ]
+      ]
+    ],
+    "clip": [
+      582.5,
+      726.7146915584416,
+      206,
+      66.88311688311688
+    ],
+    "jump": null,
+    "image": "screens/f01.jpg"
+  },
+  {
+    "key": "f02",
+    "title": "让蓝兔先看到预报",
+    "action": "在下半部分点「先公开」。",
+    "goal": "确认下方按钮显示「预言 反射片」。默认已是反射片，保持不动。",
+    "note": "默认已选反射片，按图保持即可。公开的预言会影响下一口。",
+    "target": "先公开",
+    "ch": 4,
+    "n": 2,
+    "count": 6,
+    "no": 51,
+    "chapter": "附录 B",
+    "part": "公开预报",
+    "mode": "点击",
+    "geom": [
+      [
+        966.38,
+        455.66,
+        37.26,
+        24.36
+      ],
+      [
+        834.15,
+        515.16
+      ],
+      [
+        [
+          932.04,
+          471.11
+        ],
+        [
+          917.81,
+          490.67
+        ],
+        [
+          915.63,
+          478.5
+        ],
+        [
+          907.97,
+          468.78
+        ]
+      ],
+      [
+        [
+          919.27,
+          476.86
+        ],
+        [
+          853.3,
+          506.54
+        ]
+      ]
+    ],
+    "clip": [
+      863.3828125,
+      422.2146915584416,
+      206,
+      66.88311688311688
+    ],
+    "jump": null,
+    "image": "screens/f02.jpg"
+  },
+  {
+    "key": "f03",
+    "title": "只检验第一口",
+    "action": "保持「预言 反射片」，点右边的「检验首口」。",
+    "goal": "等待约 6 秒，面板底部出现「先公开 · 预言反射片，实际平移轨」。",
+    "note": "两条路都通时，蓝兔看见预测就会反选。公开预测这个动作改变了预测对象的选择。",
+    "target": "检验首口",
+    "ch": 4,
+    "n": 3,
+    "count": 6,
+    "no": 52,
+    "chapter": "附录 B",
+    "part": "公开预报",
+    "mode": "点击",
+    "geom": [
+      [
+        1143.88,
+        495.66,
+        44.26,
+        24.36
+      ],
+      [
+        1239.67,
+        604.51
+      ],
+      [
+        [
+          1165.81,
+          520.58
+        ],
+        [
+          1188.69,
+          528.42
+        ],
+        [
+          1177.7,
+          534.1
+        ],
+        [
+          1170.67,
+          544.28
+        ]
+      ],
+      [
+        [
+          1175.06,
+          531.09
+        ],
+        [
+          1225.79,
+          588.74
+        ]
+      ]
+    ],
+    "clip": [
+      1040.875,
+      462.2146915584416,
+      206,
+      66.88311688311688
+    ],
+    "jump": null,
+    "image": "screens/f03.jpg"
+  },
+  {
+    "key": "f04",
+    "title": "读完结果后合上面板",
+    "action": "先看面板底部的预言与实际结果，再点右上角「合上 ×」。",
+    "goal": "回到棋盘后，立即进行下一步复位。",
+    "note": "这个实验只检验第一口。主线则要求用两次变换正确预报最终落点。",
+    "target": "合上 ×",
+    "ch": 4,
+    "n": 4,
+    "count": 6,
+    "no": 53,
+    "chapter": "附录 B",
+    "part": "公开预报",
+    "mode": "点击",
+    "geom": [
+      [
+        1205.08,
+        122,
+        37.82,
+        24.36
+      ],
+      [
+        1060.09,
+        123.45
+      ],
+      [
+        [
+          1163.26,
+          122.42
+        ],
+        [
+          1142.38,
+          134.63
+        ],
+        [
+          1145.26,
+          122.6
+        ],
+        [
+          1142.14,
+          110.63
+        ]
+      ],
+      [
+        [
+          1149.26,
+          122.56
+        ],
+        [
+          1081.08,
+          123.24
+        ]
+      ]
+    ],
+    "clip": [
+      1074,
+      88.55844155844156,
+      206,
+      66.88311688311688
+    ],
+    "jump": null,
+    "gold": [
+      931,
+      525,
+      288,
+      40
+    ],
+    "image": "screens/f04.jpg"
+  },
+  {
+    "key": "f05",
+    "title": "复位第二局",
+    "action": "点击游戏右上角「复位」，它在「归位」与「手册」之间。",
+    "goal": "弹出「回到本局入口」的确认框。",
+    "note": "「归位」只调整镜头。「复位」会重新开始当前局，第一局的通关结果仍然保留。",
+    "target": "复位",
+    "ch": 4,
+    "n": 5,
+    "count": 6,
+    "no": 54,
+    "chapter": "附录 B",
+    "part": "公开预报",
+    "mode": "点击",
+    "geom": [
+      [
+        1058.3,
+        44.39,
+        33.35,
+        24.36
+      ],
+      [
+        979.28,
+        165.96
+      ],
+      [
+        [
+          1041.82,
+          69.75
+        ],
+        [
+          1040.44,
+          93.9
+        ],
+        [
+          1032.01,
+          84.84
+        ],
+        [
+          1020.31,
+          80.82
+        ]
+      ],
+      [
+        [
+          1034.19,
+          81.49
+        ],
+        [
+          990.73,
+          148.36
+        ]
+      ]
+    ],
+    "clip": [
+      955.3046875,
+      10.949066558441558,
+      206,
+      66.88311688311688
+    ],
+    "jump": null,
+    "image": "screens/f05.jpg"
+  },
+  {
+    "key": "f06",
+    "title": "确认并重新预报",
+    "action": "点面板中的「确认复位」。",
+    "goal": "回到第二局第 1 步，点「预报」，再按主线封存反射片在前的顺序。",
+    "note": "当前局摆放与草稿会丢失，手册和样本保留。若只是正常通关，无需做这六步。",
+    "target": "确认复位",
+    "ch": 4,
+    "n": 6,
+    "count": 6,
+    "no": 55,
+    "chapter": "附录 B",
+    "part": "公开预报",
+    "mode": "点击",
+    "geom": [
+      [
+        1044.92,
+        205.19,
+        44.26,
+        24.36
+      ],
+      [
+        917.87,
+        275.07
+      ],
+      [
+        [
+          1010.11,
+          224.33
+        ],
+        [
+          997.49,
+          244.97
+        ],
+        [
+          994.34,
+          233.01
+        ],
+        [
+          985.93,
+          223.94
+        ]
+      ],
+      [
+        [
+          997.84,
+          231.08
+        ],
+        [
+          936.27,
+          264.95
+        ]
+      ]
+    ],
+    "clip": [
+      941.921875,
+      171.74594155844156,
+      206,
+      66.88311688311688
+    ],
+    "jump": [
+      "返回主线 · 第二局 01",
+      "b01"
+    ],
+    "image": "screens/f06.jpg"
+  },
+  {
+    "key": "o01",
+    "title": "把反射片调到前面",
+    "action": "仅当第二局面板写着「平移轨 → 反射片」时，点「调换次序」一次。",
+    "goal": "确认顺序变为「反射片 → 平移轨」，接回第二局第 2 步，封存预报。",
+    "note": "默认输入为 0。若已经是反射在前，直接封存即可。",
+    "target": "调换次序",
+    "ch": 5,
+    "n": 1,
+    "count": 7,
+    "no": 56,
+    "chapter": "附录 C",
+    "part": "分支操作",
+    "mode": "点击",
+    "geom": [
+      [
+        973.17,
+        247.16,
+        44.26,
+        24.36
+      ],
+      [
+        843.48,
+        312
+      ],
+      [
+        [
+          936.84,
+          265.32
+        ],
+        [
+          923.42,
+          285.45
+        ],
+        [
+          920.74,
+          273.37
+        ],
+        [
+          912.69,
+          263.98
+        ]
+      ],
+      [
+        [
+          924.31,
+          271.59
+        ],
+        [
+          862.26,
+          302.61
+        ]
+      ]
+    ],
+    "clip": [
+      870.171875,
+      213.71469155844156,
+      206,
+      66.88311688311688
+    ],
+    "jump": [
+      "返回主线 · 第二局 02",
+      "b02"
+    ],
+    "image": "screens/o01.jpg"
+  },
+  {
+    "key": "d01",
+    "title": "尝试遮住低轨",
+    "action": "第三局第 2 步以后，有旁路保护时，可以点「遮住低轨」。",
+    "goal": "编码会变成 00 / 00 / 10 / 10，同时显示「信号重合」。",
+    "note": "这是观察信息丢失的实验。没有旁路保护时建议直接跳过，保持四档可分。",
+    "target": "遮住低轨",
+    "ch": 5,
+    "n": 2,
+    "count": 7,
+    "no": 57,
+    "chapter": "附录 C",
+    "part": "分支操作",
+    "mode": "点击",
+    "geom": [
+      [
+        1098.69,
+        266.16,
+        44.26,
+        24.36
+      ],
+      [
+        1181.84,
+        384.94
+      ],
+      [
+        [
+          1116.89,
+          292.16
+        ],
+        [
+          1138.77,
+          302.49
+        ],
+        [
+          1127.22,
+          306.91
+        ],
+        [
+          1119.11,
+          316.25
+        ]
+      ],
+      [
+        [
+          1124.92,
+          303.63
+        ],
+        [
+          1169.8,
+          367.74
+        ]
+      ]
+    ],
+    "clip": [
+      995.6875,
+      232.71469155844156,
+      206,
+      66.88311688311688
+    ],
+    "jump": null,
+    "image": "screens/d01.jpg"
+  },
+  {
+    "key": "d02",
+    "title": "重新露出低轨",
+    "action": "在同一个位置点「移开挡片」。",
+    "goal": "四个编码恢复成 00 / 01 / 10 / 11，出现「四档可分」。接回第三局第 3 步。",
+    "note": "两组角度只靠高轨无法区分。低轨补回了缺少的那一位信息。",
+    "target": "移开挡片",
+    "ch": 5,
+    "n": 3,
+    "count": 7,
+    "no": 58,
+    "chapter": "附录 C",
+    "part": "分支操作",
+    "mode": "点击",
+    "geom": [
+      [
+        1098.69,
+        266.16,
+        44.26,
+        24.36
+      ],
+      [
+        1181.84,
+        384.94
+      ],
+      [
+        [
+          1116.89,
+          292.16
+        ],
+        [
+          1138.77,
+          302.49
+        ],
+        [
+          1127.22,
+          306.91
+        ],
+        [
+          1119.11,
+          316.25
+        ]
+      ],
+      [
+        [
+          1124.92,
+          303.63
+        ],
+        [
+          1169.8,
+          367.74
+        ]
+      ]
+    ],
+    "clip": [
+      995.6875,
+      232.71469155844156,
+      206,
+      66.88311688311688
+    ],
+    "jump": [
+      "返回主线 · 第三局 03",
+      "c03"
+    ],
+    "image": "screens/d02.jpg"
+  },
+  {
+    "key": "d03",
+    "title": "再去一次旧室",
+    "action": "第三局第 7 步后，想验证地标是否还在，可以再点「穿过蓝兔」。",
+    "goal": "再次看到「旧室」后，看底栏最左边的文字。",
+    "note": "这是可选的第二次往返。第一次务必已经点过「留下地标」和「邀请旧我」。",
+    "target": "穿过蓝兔",
+    "ch": 5,
+    "n": 4,
+    "count": 7,
+    "no": 59,
+    "chapter": "附录 C",
+    "part": "分支操作",
+    "mode": "点击",
+    "geom": [
+      [
+        594.5,
+        760.16,
+        50.53,
+        25.27
+      ],
+      [
+        491.97,
+        657.63
+      ],
+      [
+        [
+          569.07,
+          734.73
+        ],
+        [
+          545.73,
+          728.36
+        ],
+        [
+          556.34,
+          722
+        ],
+        [
+          562.71,
+          711.39
+        ]
+      ],
+      [
+        [
+          559.17,
+          724.83
+        ],
+        [
+          506.82,
+          672.48
+        ]
+      ]
+    ],
+    "clip": [
+      491.5,
+      726.7146915584416,
+      206,
+      66.88311688311688
+    ],
+    "jump": null,
+    "image": "screens/d03.jpg"
+  },
+  {
+    "key": "d04",
+    "title": "保留地标，返回本层",
+    "action": "看到「移除地标」和「旧我同行」后，只点「返回本层」。",
+    "goal": "回到「III 域外」后，继续第三局第 8 步「检查 X」。",
+    "note": "按钮变成「移除地标」，意味着上次放下的标记还在。无需真的移除它。",
+    "target": "返回本层",
+    "ch": 5,
+    "n": 5,
+    "count": 7,
+    "no": 60,
+    "chapter": "附录 C",
+    "part": "分支操作",
+    "mode": "点击",
+    "geom": [
+      [
+        731.53,
+        760.16,
+        50.53,
+        25.27
+      ],
+      [
+        858.28,
+        689.74
+      ],
+      [
+        [
+          768.84,
+          739.43
+        ],
+        [
+          781.37,
+          718.74
+        ],
+        [
+          784.57,
+          730.69
+        ],
+        [
+          793.02,
+          739.72
+        ]
+      ],
+      [
+        [
+          781.07,
+          732.63
+        ],
+        [
+          839.93,
+          699.94
+        ]
+      ]
+    ],
+    "clip": [
+      628.53125,
+      726.7146915584416,
+      206,
+      66.88311688311688
+    ],
+    "jump": [
+      "返回主线 · 第三局 08",
+      "c08"
+    ],
+    "gold": [
+      509,
+      745,
+      79,
+      30
+    ],
+    "image": "screens/d04.jpg"
+  },
+  {
+    "key": "d05",
+    "title": "让游戏代填题记",
+    "action": "第三局第 15 步如果不想手动输入，点「盖印填入」。",
+    "goal": "输入框会自动显示「我选择记住这场雨。」",
+    "note": "只在想用默认题记时点击。它会替换输入框里已有的文字。",
+    "target": "盖印填入",
+    "ch": 5,
+    "n": 6,
+    "count": 7,
+    "no": 61,
+    "chapter": "附录 C",
+    "part": "分支操作",
+    "mode": "点击",
+    "geom": [
+      [
+        973.17,
+        284.16,
+        44.26,
+        24.36
+      ],
+      [
+        846.12,
+        354.03
+      ],
+      [
+        [
+          938.36,
+          303.3
+        ],
+        [
+          925.74,
+          323.94
+        ],
+        [
+          922.59,
+          311.98
+        ],
+        [
+          914.18,
+          302.91
+        ]
+      ],
+      [
+        [
+          926.09,
+          310.05
+        ],
+        [
+          864.52,
+          343.91
+        ]
+      ]
+    ],
+    "clip": [
+      870.171875,
+      250.71469155844156,
+      206,
+      66.88311688311688
+    ],
+    "jump": null,
+    "image": "screens/d05.jpg"
+  },
+  {
+    "key": "d06",
+    "title": "写入默认题记",
+    "action": "确认句子后，点「写入」。",
+    "goal": "等待画面展开，看到「6.41」即完成。可对照第三局第 17 步的结尾。",
+    "note": "自己写下的句子和游戏预设的句子都可以触发域外结局。最后显示的题记随之改变。",
+    "target": "写入",
+    "ch": 5,
+    "n": 7,
+    "count": 7,
+    "no": 62,
+    "chapter": "附录 C",
+    "part": "分支操作",
+    "mode": "点击",
+    "geom": [
+      [
+        1035.93,
+        284.16,
+        30.26,
+        24.36
+      ],
+      [
+        966.05,
+        411.21
+      ],
+      [
+        [
+          1021.75,
+          309.94
+        ],
+        [
+          1022.15,
+          334.12
+        ],
+        [
+          1013.08,
+          325.71
+        ],
+        [
+          1001.12,
+          322.55
+        ]
+      ],
+      [
+        [
+          1015,
+          322.2
+        ],
+        [
+          976.17,
+          392.81
+        ]
+      ]
+    ],
+    "clip": [
+      932.9296875,
+      250.71469155844156,
+      206,
+      66.88311688311688
+    ],
+    "jump": [
+      "查看第二个结局",
+      "c17"
+    ],
+    "image": "screens/d06.jpg"
+  },
+  {
+    "key": "w00",
+    "title": "从工作台回到实景",
+    "action": "如果你的游戏周围有工具面板，先点顶部「实景」。",
+    "goal": "出现书房与棋盘后，按第一局第 1 步开始。",
+    "note": "如果刚打开就是实景，直接从台灯开始。攻略使用电脑横屏布局，窄屏时请按按钮文字寻找。",
+    "target": "实景",
+    "ch": 6,
+    "n": 1,
+    "count": 2,
+    "no": 63,
+    "chapter": "附录 D",
+    "part": "界面与排错",
+    "mode": "点击",
+    "geom": [
+      [
+        962.1,
+        29.5,
+        35.46,
+        24.36
+      ],
+      [
+        897.26,
+        159.19
+      ],
+      [
+        [
+          948.79,
+          56.12
+        ],
+        [
+          950.13,
+          80.27
+        ],
+        [
+          940.74,
+          72.22
+        ],
+        [
+          928.67,
+          69.53
+        ]
+      ],
+      [
+        [
+          942.53,
+          68.64
+        ],
+        [
+          906.65,
+          140.41
+        ]
+      ]
+    ],
+    "clip": [
+      859.1015625,
+      0,
+      206,
+      66.88311688311688
+    ],
+    "jump": [
+      "从第一局开始",
+      "a01"
+    ],
+    "image": "screens/w00.jpg"
+  },
+  {
+    "key": "w01",
+    "title": "多夹了一条铜针记录",
+    "action": "如果抽出纸条后还有「Ⅱ 抽出铜片」，等纸条消失再点铜片。",
+    "goal": "让蓝兔吃掉接触记录后，接回附录 A 第 10 步，取回草稿。",
+    "note": "占位和铜针接触可以分别固定。两项都被锁定时，解除其中一项还不够。",
+    "target": "Ⅱ 抽出铜片",
+    "ch": 6,
+    "n": 2,
+    "count": 2,
+    "no": 64,
+    "chapter": "附录 D",
+    "part": "界面与排错",
+    "mode": "点击",
+    "geom": [
+      [
+        514.4,
+        405.3,
+        51.7,
+        21
+      ],
+      [
+        390.06,
+        330.69
+      ],
+      [
+        [
+          481.99,
+          385.85
+        ],
+        [
+          457.8,
+          385.33
+        ],
+        [
+          466.55,
+          376.59
+        ],
+        [
+          470.15,
+          364.75
+        ]
+      ],
+      [
+        [
+          469.98,
+          378.65
+        ],
+        [
+          408.07,
+          341.5
+        ]
+      ]
+    ],
+    "clip": [
+      411.3984375,
+      371.8553165584416,
+      206,
+      66.88311688311688
+    ],
+    "jump": [
+      "回到取回草稿",
+      "p06"
+    ],
+    "image": "screens/w01.jpg"
+  }
+], albums=[["第一局", "同构", "保留三面投影，断开铜针", 12], ["第二局", "闭域", "预测落点，交换视点", 10], ["第三局", "域外", "带回旧我，看完两个结局", 17], ["附录 A", "纸夹冲突", "让蓝兔吃掉测量记录", 10], ["附录 B", "公开预报", "观察蓝兔如何改变选择", 6], ["附录 C", "分支操作", "调换次序、低轨、地标与题记", 7], ["附录 D", "界面与排错", "找回实景，解除第二条记录", 2]];
+const $=id=>document.getElementById(id),num=x=>String(x).padStart(2,'0');
+function marks(s,detail=false){
+ const [ellipse,center,tips,shaft]=s.geom,[x,y,rx,ry]=ellipse,[cx,cy]=center,done=s.key==='c17',e='<ellipse cx="'+x+'" cy="'+y+'" rx="'+rx+'" ry="'+ry+'" fill="none"/>',gold=s.gold;
+ let overlay='';
+ if(gold&&!detail)for(const [color,w] of [['#181510',4],['#ffcf62',2.3]])overlay+='<rect x="'+gold[0]+'" y="'+gold[1]+'" width="'+gold[2]+'" height="'+gold[3]+'" fill="none" rx="4" stroke="'+color+'" stroke-width="'+w+'"/>';
+ if(!done){
+ for(const [color,w] of (detail?[['#fff',3.4],['#fa2835',2.1]]:[['#310a0f',10],['#fff',7.5],['#fa2835',5]]))overlay+='<g stroke="'+color+'" stroke-width="'+w+'">'+e+'</g>';
+ if(!detail){
+ for(const [color,w] of [['#40080c',11],['#fff',9.5],['#fa2835',6.5]])overlay+='<g stroke-linecap="round" stroke-linejoin="round" stroke="'+color+'" fill="'+color+'"><polyline points="'+shaft.join(' ')+'" stroke-width="'+w+'"/><polygon points="'+tips.join(' ')+'" stroke-width="'+(w-6)+'"/></g>';
+ overlay+='<circle cx="'+cx+'" cy="'+cy+'" r="22" fill="#fa2835" stroke="#fff" stroke-width="2.5"/><text x="'+cx+'" y="'+(cy+7.1)+'" fill="#fff" font-size="19.6" font-weight="bold" text-anchor="middle">'+num(s.n)+'</text>';
+ }}
+ return '<svg aria-hidden="true" viewBox="'+(detail?s.clip.join(' '):'0 0 1280 800')+'" xmlns="http://www.w3.org/2000/svg">'+overlay+'</svg>';
+}
+let idx=0;
+const menu=$('toc'),big=$('big'),go=n=>{if(n>=0&&n<steps.length){location.hash=steps[n].key;update()}};
+function update(){
+ idx=Math.max(0,steps.findIndex(t=>t.key===location.hash.slice(1)));let s=steps[idx];
+ document.title=s.chapter+' '+num(s.n)+' · '+s.title+' | 同像之室';
+ $('chapter').textContent=s.chapter+'　/　'+s.part+'　 ·　'+num(s.n)+' / '+num(s.count);
+ $('meter').style.width=100*s.n/s.count+'%';
+ ['title','action','goal','note'].forEach(k=>$(k).textContent=s[k]);
+ $('target').textContent=s.mode+'　/　'+s.target;
+ $('target').className=s.key==='c17'?'gold':'red';
+ $('picture').src=s.image;$('picture').alt=s.title+'，'+s.target;
+ $('mark').innerHTML=marks(s);
+ const [l,t,w,h]=s.clip;
+ $('crop').innerHTML='<div><img alt="位置放大图" src="'+s.image+'" style="width:'+128000/w+'%;left:'+(-l*100/w)+'%;top:'+(-t*100/h)+'%">'+marks(s,true)+'</div>';
+ $('num').textContent=idx<39?'主线 '+num(idx+1)+' / 39':'附录 '+num(idx-38)+' / 25';
+ $('prev').disabled=!idx;
+ $('next').textContent=idx===steps.length-1?'目录':idx===38?'看附录 →':s.n===s.count?(idx<38?'下一局 →':'下一章 →'):'下一步 →';
+ $('jump').textContent=s.jump?s.jump[0]+' →':'';$('jump').onclick=()=>{if(s.jump){location.hash=s.jump[1];update()}};
+ document.querySelectorAll('#chapters a').forEach(a=>a.classList.toggle('active',a.hash==='#'+s.key));window.scrollTo(0,0);
+}
+$('chapters').innerHTML=albums.map(([cn,name,descr,count],n)=>'<details><summary>'+cn+'　'+name+'　<span class="muted">'+count+' 步</span></summary>'+steps.filter(s=>s.ch===n).map(s=>'<a href="#'+s.key+'">'+num(s.n)+'　'+s.title+'</a>').join('')+'</details>').join('');
+$('chapters').onclick=e=>{if(e.target.tagName==='A')menu.close()};
+function showMenu(){document.querySelectorAll('details').forEach((d,n)=>d.open=n===steps[idx].ch);menu.showModal();menu.scrollTop=0;}
+$('menu').onclick=showMenu;$('hideMenu').onclick=()=>menu.close();
+$('prev').onclick=()=>go(idx-1);
+$('next').onclick=()=>idx===steps.length-1?showMenu():go(idx+1);
+$('openZoom').onclick=()=>{
+ const s=steps[idx];$('ztitle').textContent=s.chapter+' '+num(s.n)+' · '+s.target;
+ $('canvas').innerHTML='<img alt="标注全图" src="'+s.image+'">'+marks(s);big.classList.remove('zoomed');$('scale').textContent='看原图';big.showModal();big.scrollTop=0;big.scrollLeft=0;
+};
+$('hideZoom').onclick=()=>big.close();big.onclose=()=>{$('canvas').innerHTML=''};
+$('scale').onclick=$('canvas').onclick=()=>{
+ const state=big.classList.toggle('zoomed');$('scale').textContent=state?'适应宽度':'看原图';const [x,y]=steps[idx].geom[0];
+ big.scrollTo(state?x*1.25-big.clientWidth/2:0,state?y*1.25+45-big.clientHeight/2:0);
+};
+window.addEventListener('keydown',e=>{if(menu.open||big.open||e.altKey||e.ctrlKey||e.metaKey)return;if(e.key==='ArrowRight')go(idx+1);if(e.key==='ArrowLeft')go(idx-1)});
+window.addEventListener('hashchange',()=>{if(location.hash!=='#'+steps[idx].key)update()});update();
+</script></body></html>
