@@ -22,5 +22,58 @@
       ></canvas>
       <div id="hud-root"></div>
     </div>
+    <style>
+      #hud-root .guide-link {
+        display:inline-flex; align-items:center; justify-content:center; flex:none;
+        font:inherit; pointer-events:auto; text-decoration:none; white-space:nowrap;
+        min-height:36px; font-size:14px; padding:0 9px; border-radius:8px;
+        color:var(--blue,#adbaff); box-sizing:border-box;
+      }
+      #hud-root .guide-link:hover, #hud-root .guide-link:focus-visible {
+        background:#363c55; color:white; outline:1px solid var(--blue,#adbaff);
+      }
+      #hud-root .tools .guide-link { font-size:13px; padding-inline:7px }
+      @media(max-width:1050px) {
+        #hud-root .guide-link { padding-inline:6px; font-size:13px }
+        #hud-root .guide-link span { display:none }
+      }
+      @media(max-width:760px),(max-height:570px) {
+        #hud-root .guide-link { min-height:32px; padding-inline:5px }
+        #hud-root .tools .guide-link { padding-inline:3px; font-size:12px }
+      }
+      @media(max-width:380px) {
+        #hud-root .brand { font-size:0; gap:0; letter-spacing:0 }
+        #field .commands button { padding-inline:4px }
+      }
+      @media(max-width:345px) {
+        #field .commands button[data-act="手册"] span { display:none }
+      }
+    </style>
+    <template id="guide-link">
+      <a class="guide-link" href="../guide/" target="_blank" rel="noopener noreferrer"
+         aria-label="图文攻略（新标签页打开）" title="图文攻略（新标签页打开）"><span>图文</span>攻略</a>
+    </template>
+    <script type="module">
+      const hud = document.getElementById("hud-root");
+      const guide = document.getElementById("guide-link").content.firstElementChild;
+      const attach = () => {
+        const research = hud.querySelector("#field .commands #research");
+        const immerse = hud.querySelector("#immerse");
+        if (!research || !immerse) return;
+        ready.disconnect();
+        const update = () => {
+          for (const [place, pos] of [["#research", "before"], ["#immerse", "after"]]) {
+            const button = hud.querySelector(place);
+            if (button && !button.parentNode.querySelector(".guide-link")) button[pos](guide.cloneNode(true));
+          }
+        };
+        const watch = new MutationObserver(update);
+        for (const button of [research, immerse]) watch.observe(button.parentNode,{childList:true});
+        update();
+      };
+      const ready = new MutationObserver(attach);
+      ready.observe(hud, {childList:true,subtree:true});
+      attach();
+    </script>
   </body>
 </html>
