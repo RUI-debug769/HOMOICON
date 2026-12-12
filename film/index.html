@@ -46,17 +46,17 @@ footer div{display:flex;column-gap:18px;row-gap:6px;flex-wrap:wrap}
 <main>
 <header><div class="name"><h1>同像之室</h1><span>HOMOICON</span></div><a href="../play/" class="play">进入游戏　↗</a></header>
 <figure>
-<video controls playsinline preload="metadata" poster="../art/01.png" src="homoicon.mp4" aria-label="同像之室全 CG 短片，普通话配音，中文字幕"><a href="homoicon.mp4">打开 MP4 短片</a></video>
+<video controls playsinline preload="metadata" poster="../art/01.png" src="homoicon.mp4?v=3" aria-label="同像之室全 CG 短片，普通话配音，中文字幕"><a href="homoicon.mp4">打开 MP4 短片</a></video>
 <button id="start" type="button" hidden><svg viewBox="0 0 14 16" aria-hidden="true"><path d="M1 0 14 8 1 16Z"/></svg>播放短片<span>02:24</span></button>
 </figure>
 <nav aria-label="跳转到片段" hidden>
-<button data-sec="0"><span>00:00</span>雨夜书房</button>
+<button data-sec="0"><span>00:00</span>救白方块</button>
 <button data-sec="24"><span>00:24</span>三面影子</button>
 <button data-sec="42"><span>00:42</span>吞下记录</button>
-<button data-sec="72"><span>01:12</span>钥匙与表</button>
-<button data-sec="96"><span>01:36</span>另一个我</button>
+<button data-sec="72"><span>01:12</span>换件出题</button>
+<button data-sec="96"><span>01:36</span>怪圈与意义</button>
 </nav>
-<footer><div>全 CG 短片　·　1080p　·　中文配音及字幕</div><div><a href="./homoicon.mp4">直接看 MP4</a><a href="https://github.com/user-attachments/assets/8f4536b3-c94e-44de-9f76-6e958547c744">低码率版</a><a href="https://github.com/RUI-debug769/HOMOICON/tree/main/making">制作记录</a><a href="https://github.com/RUI-debug769/HOMOICON">GitHub ↗</a></div></footer>
+<footer><div>全 CG 短片　·　1080p　·　中文配音及字幕</div><div><a href="./homoicon.mp4?v=3">直接看 MP4</a><a href="https://github.com/user-attachments/assets/2a0027b1-062b-4da1-9d11-adb7295edd7a">低码率版</a><a href="https://github.com/RUI-debug769/HOMOICON/tree/main/making">制作记录</a><a href="https://github.com/RUI-debug769/HOMOICON">GitHub ↗</a></div></footer>
 </main>
 <script>
 const v=document.querySelector('video'),start=document.querySelector('#start'),nav=document.querySelector('nav'),chapters=Array.from(nav.querySelectorAll('button'));

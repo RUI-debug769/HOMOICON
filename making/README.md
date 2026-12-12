@@ -24,7 +24,7 @@
 
 ## 哪些东西由 V2Fun 制作
 
-- **场景与角色**。使用 V2Fun 生成蓝兔、Quine、研究桌、白瓷茶杯、微缩观测室、棱镜和几何种子外壳。对模型做减面、材质和定位调整。可检查[模型清单](../play/assets/room/rain-axioms/manifest.json)及[蓝兔 GLB](../play/assets/room/rain-axioms/v1/rabbit.glb)。
+- **场景与角色**。使用 V2Fun 生成蓝兔、Quine、研究桌、白瓷茶杯、微缩观测室、棱镜和几何种子外壳。对模型做减面、材质和定位调整。可检查[模型清单](../full/assets/room/rain-axioms/manifest.json)及[蓝兔 GLB](../full/assets/room/rain-axioms/v1/rabbit.glb)。
 - **几何零件**。片中 01:12 起对照钥匙与怀表。游戏按相同规则从每份 V2Fun PLY 里取出 2,400 个点。网页版保留了游戏实际读取的坐标，重读结果已逐点比对。
 - **动作输入**。片中 01:24 起，腕迹成为蓝兔的食物。内置样本从 V2Fun 动作库的 `typing-search-3.bvh` 提取右腕运动。玩家也可用本机摄像头或本地视频，手势由 MediaPipe 在浏览器端识别。正向和反向各投喂一次，重力变化会相消。
 
@@ -34,8 +34,8 @@
 
 | 零件 | 点数 | 三面投影 | 触点内采样数 | 铜针 |
 | --- | ---: | --- | ---: | --- |
-| [黄铜钥匙](../play/assets/generated/key.ply) | 2,400 | 1111 / 1111 / 1111 | 338 | 闭合 |
-| [古董怀表](../play/assets/generated/watch.ply) | 2,400 | 1111 / 1111 / 1111 | 0 | 断开 |
+| [黄铜钥匙](../full/assets/generated/key.ply) | 2,400 | 1111 / 1111 / 1111 | 338 | 闭合 |
+| [古董怀表](../full/assets/generated/watch.ply) | 2,400 | 1111 / 1111 / 1111 | 0 | 断开 |
 
 [投影、触点与候选解数据](optical-check.json)　·　[样本原件和网页版的 SHA-256](samples.json)
 
@@ -44,5 +44,4 @@
 短片由 Quine 讲述。24 个三维镜头单独布光、运镜和渲染。用发光纸屑表现记录的转移，用环形轨迹表现手腕运动，以此演绎游戏规则。游戏界面和操作以[线上试玩](https://rui-debug769.github.io/HOMOICON/play/)为准。
 
 - 宣传图使用 OpenAI 图像生成工具，参考游戏的角色与场景设计。短片用 Three.js 制作，中文旁白使用 Microsoft 晓晓合成语音。配乐和机关声为本片编写、合成。
-- 雨声选用 Cori Samuel 的 [Rain against the Window](https://commons.wikimedia.org/wiki/File:Rain_against_the_window.ogg)，属公有领域。室内贴图来源包括 Poly Haven。详见[游戏素材和软件署名](../play/CREDITS.txt)。
-
+- 雨声选用 Cori Samuel 的 [Rain against the Window](https://commons.wikimedia.org/wiki/File:Rain_against_the_window.ogg)，属公有领域。室内贴图来源包括 Poly Haven。详见[游戏素材和软件署名](../full/CREDITS.txt)。

@@ -5,7 +5,7 @@
 > 那只兔子只吃信息。它看了我整整一夜。  
 > —— Quine
 
-https://github.com/user-attachments/assets/8f4536b3-c94e-44de-9f76-6e958547c744
+https://github.com/user-attachments/assets/2a0027b1-062b-4da1-9d11-adb7295edd7a
 
 *全 CG 短片　·　02:24　·　普通话配音、中文字幕　·　[高清 MP4](https://rui-debug769.github.io/HOMOICON/film/homoicon.mp4)*
 
@@ -36,4 +36,3 @@ https://github.com/user-attachments/assets/8f4536b3-c94e-44de-9f76-6e958547c744
 短片和六幅宣传图用 CG 演绎游戏中的场景与规则。网页版包含三局、工作台和预生成样本，关闭了在线生成接口。
 
 [现场物件与 V2Fun 制作过程](making/)　·　[模型、声音与第三方组件](play/CREDITS.txt)
-
