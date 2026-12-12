@@ -19,5 +19,54 @@
       ></canvas>
       <div id="hud-root"></div>
     </div>
+    <style>
+      .guide-link {
+        display: inline-flex; align-items: center; justify-content: center;
+        pointer-events: auto; vertical-align: middle; white-space: nowrap;
+        font: 13px/1.5 "Microsoft YaHei", sans-serif; letter-spacing: .045em;
+        min-height: 34px; padding: 0 12px; color: #edd090;
+        text-decoration: none; background: #0b101396; box-sizing: border-box;
+      }
+      .tools .guide-link { padding: 0 7px; background: transparent; }
+      .guide-link:hover, .guide-link:focus-visible { color: #fff1cc; background: #332d21; outline: 1px solid #e6c687ab; }
+      @media (max-width: 850px), (max-height: 570px) {
+        .guide-link { padding: 0 8px; font-size: 12px; }
+        .tools .guide-link { padding: 0 3px; font-size: 11px; }
+      }
+      @media (min-width: 761px) and (max-width: 850px) {
+        #field .mast button, #field .guide-link { padding-inline: 6px; }
+      }
+      @media (max-width: 460px) {
+        #field .mast button, #field .guide-link { padding-inline: 5px; }
+        .tools .guide-link span { display: none; }
+      }
+      @media (max-width: 380px) {
+        #hud-root .brand { font-size: 0; gap: 0; letter-spacing: 0; }
+      }
+    </style>
+    <template id="guide-link">
+      <a class="guide-link" href="../guide/" target="_blank" rel="noopener noreferrer"
+         aria-label="图文攻略（新标签页打开）" title="图文攻略（新标签页打开）"><span>图文</span>攻略</a>
+    </template>
+    <script type="module">
+      // The game redraws the scene toolbar when the selection or round changes.
+      const guideTemplate = document.querySelector('#guide-link').content.firstElementChild;
+      function attachGuide() {
+        const mast = document.querySelector('#field .mast');
+        const tools = document.querySelector('#immerse');
+        if (!mast || !tools) return;
+        ready.disconnect();
+        tools.after(guideTemplate.cloneNode(true));
+        const link = guideTemplate.cloneNode(true);
+        function refresh() {
+          if (!link.isConnected) mast.querySelector('#research')?.before(link);
+        }
+        new MutationObserver(refresh).observe(mast, { childList: true });
+        refresh();
+      }
+      const ready = new MutationObserver(attachGuide);
+      ready.observe(document.querySelector('#hud-root'), { childList: true, subtree: true });
+      attachGuide();
+    </script>
   </body>
 </html>

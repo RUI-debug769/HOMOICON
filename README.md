@@ -1,6 +1,6 @@
 # 同像之室 · HOMOICON
 
-**[直接试玩 ↗](https://rui-debug769.github.io/HOMOICON/play/)　 ·　[观看 1080p 短片 ↗](https://rui-debug769.github.io/HOMOICON/film/)　 ·　[制作记录与实验数据](making/)**
+**[直接试玩 ↗](https://rui-debug769.github.io/HOMOICON/play/)　 ·　[图文攻略 ↗](https://rui-debug769.github.io/HOMOICON/guide/)　 ·　[观看 1080p 短片 ↗](https://rui-debug769.github.io/HOMOICON/film/)　 ·　[制作记录与实验数据](making/)**
 
 > 那只兔子只吃信息。它看了我整整一夜。  
 > —— Quine
