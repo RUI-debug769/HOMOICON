@@ -1,10 +1,10 @@
 # 同像之室 · HOMOICON
 
-**[直接玩三分钟版](https://rui-debug769.github.io/HOMOICON/play/)　 ·　[看高清 CG 讲解](https://rui-debug769.github.io/HOMOICON/film/)　 ·　[进入完整三局](https://rui-debug769.github.io/HOMOICON/full/)**
+**[直接玩完整三局](https://rui-debug769.github.io/HOMOICON/full/)　·　[观看 2 分 24 秒 CG 讲解](https://rui-debug769.github.io/HOMOICON/film/)　·　[图文攻略](https://rui-debug769.github.io/HOMOICON/guide/)**
 
-**救下白方块。** 蓝兔正沿着蓝线追它。你能让四块积木离开铜针，切断蓝线，同时让三面影子的 12 格全都保持原样吗？
+**救下白方块。** 蓝兔正沿着蓝线追她。你能转动四块积木，让铜针落空、蓝线断开，同时让三面投影的十二格都保持原样吗？
 
-点开三分钟版，按金色按钮动手。现场想先看一遍，点左下角「自动演示」。约 2 分 45 秒，中文配音，随时可以接手。建议用支持 WebGL 2 的桌面 Chrome 或 Edge，无需登录或开启摄像头。
+先挪动棋盘上的小灯，看看书桌上的大灯。接着给钟上发条，点「X」暂停追踪，转动内架。需要提示时可打开「求证」或图文攻略。建议使用支持 WebGL 2 的桌面浏览器，无需登录或开启摄像头。
 
 https://github.com/user-attachments/assets/2a0027b1-062b-4da1-9d11-adb7295edd7a
 
@@ -45,7 +45,7 @@ https://github.com/user-attachments/assets/2a0027b1-062b-4da1-9d11-adb7295edd7a
 
 最后一句由你写。比如「我想为她留一盏灯。」
 
-[![点击封面试玩《同像之室》](art/01.png)](https://rui-debug769.github.io/HOMOICON/play/)
+[![点击封面试玩《同像之室》](art/01.png)](https://rui-debug769.github.io/HOMOICON/full/)
 
 [雨夜书房](art/02.png)　·　[同影异构](art/03.png)　·　[吞下记录](art/04.png)　·　[旧我](art/05.png)　·　[域外](art/06.png)
 
